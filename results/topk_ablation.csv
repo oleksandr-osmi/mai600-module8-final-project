@@ -1,0 +1,3 @@
+condition,tests,retrieval_hit_at_k,citation_validity,citation_coverage,verdict_correct_rate,verdict_cases_scored,contradictions,format_adherence,groundedness,completeness,mean_response_seconds,mean_tokens_per_second,mean_completion_tokens
+module8_prompt_k3,4.0,0.75,1.0,0.95,1.0,4.0,0.0,1.0,3.5,2.0,4.22,57.08,240.5
+module8_prompt_k5,4.0,0.75,1.0,0.879,0.75,4.0,0.0,0.969,4.25,2.25,4.72,54.12,257.2

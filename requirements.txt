@@ -1,0 +1,21 @@
+# MAI 600 Module 8 capstone — local SLM + RAG scope review assistant.
+# Generation, embeddings, and LLM-judge scoring all run through LM Studio's local
+# OpenAI-compatible server. No hosted API SDKs are required.
+
+pandas>=1.3
+numpy>=1.21
+faiss-cpu>=1.7
+requests>=2.25
+matplotlib>=3.4
+
+# Fallback backends, used automatically when no local model server is reachable
+# (for example in Google Colab). See src/rag_pipeline.py::detect_backends.
+scikit-learn>=1.0
+sentence-transformers>=2.2
+
+# Notebook
+notebook>=6.4
+nbformat>=5.0
+
+# Optional user-facing app: streamlit run app/streamlit_app.py
+streamlit>=1.30

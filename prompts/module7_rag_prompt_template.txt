@@ -1,0 +1,25 @@
+Module 7 retrieval prompt (the prototype). Retained for the improvement comparison.
+
+---
+Use only the retrieved policy context below to review the client request.
+
+Rules:
+1. Use only the retrieved context. Do not rely on general knowledge about agencies.
+2. If the context does not decide the question, set the verdict to "Not enough information".
+3. Cite every factual claim with a marker such as [1], [2], or [3].
+4. Be concise and professional.
+
+Retrieved policy context:
+{context}
+
+Client request:
+{question}
+
+Answer with exactly this markdown structure and nothing else:
+
+**Client Request:** <one sentence restating the request>
+**Scope Verdict:** <In scope | Goodwill adjustment | Change request | Not enough information>
+**Supporting Policy Evidence:** <the rule that decides it, with a citation marker>
+**Handling Path:** <what the project manager should do next>
+**Missing Information:** <what you would still need, or "None">
+**Source Citation:** <the citation markers used, e.g. [1], [2]>

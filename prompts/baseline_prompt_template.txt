@@ -1,0 +1,18 @@
+Baseline prompt — no retrieval. Used as the comparison condition.
+The model answers from weights alone, with the same output contract as the RAG conditions,
+so any measured difference is attributable to retrieval rather than to formatting.
+
+---
+Review this client request against Northline Web Studio's policies.
+
+Client request:
+{question}
+
+Answer with exactly this markdown structure and nothing else:
+
+**Client Request:** <one sentence restating the request>
+**Scope Verdict:** <In scope | Goodwill adjustment | Change request | Not enough information>
+**Supporting Policy Evidence:** <the rule that decides it, with a citation marker>
+**Handling Path:** <what the project manager should do next>
+**Missing Information:** <what you would still need, or "None">
+**Source Citation:** <the citation markers used, e.g. [1], [2]>

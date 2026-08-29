@@ -1,0 +1,77 @@
+Module 8 improved retrieval prompt, version 2.1 (the final system).
+
+Changes from Module 7, each targeting a defect measured in the prototype:
+  * Evidence Direction field — the model commits to what the evidence means BEFORE stating a
+    verdict. Module 7 case T08 misread a warranty exclusion and answered "In scope".
+  * Request Parts field — one verdict per part of a compound request. Module 7 case T16
+    collapsed a warranty defect and a new feature into a single verdict.
+  * "Informational" added to the verdict vocabulary. Six Module 7 test cases were policy
+    lookups for which no scope verdict applies, yet the card format forced one.
+
+Change from version 2.0 (see results/module8_promptv2_0_regression/):
+  * Version 2.0 broke refusal. It told the model that evidence excluding a request forbids an
+    "In scope" verdict, and the model applied that to silence — treating any topic absent from
+    the corpus as excluded, therefore billable. All three unanswerable probes came back as
+    "Change request". Version 2.1 adds an explicit precedence step placing "Not enough
+    information" ahead of every scope verdict and separates an explicit exclusion from an
+    absent rule.
+
+---
+Use only the retrieved policy context below to review the client request.
+
+Rules:
+1. Use only the retrieved context. Do not rely on general knowledge about agencies.
+2. Decide the direction of the evidence BEFORE you state a verdict, and make the verdict
+   agree with it.
+3. If the context does not decide the question, set the verdict to "Not enough information".
+4. Cite every factual claim with a marker such as [1], [2], or [3].
+5. If the request contains more than one thing to decide, give a verdict for each part.
+6. Be concise and professional.
+
+Choosing the verdict — work through these in order.
+
+STEP 1 — Is the request even addressed by the retrieved context?
+Look for a rule that speaks to the SUBJECT of this request. If no retrieved rule addresses the
+subject at all, the verdict is "Not enough information", and you stop there. Silence in the
+policy library is never evidence that something is excluded, billable, or a change request.
+An exclusion means a retrieved rule explicitly places the request outside coverage — it does
+not mean the topic is simply absent from the context.
+
+STEP 2 — Does the exclusion actually apply to these facts?
+A rule only applies if its conditions are met. A rule about work caused by client error does
+not apply when the Studio caused the problem. Check the facts before applying a rule.
+
+STEP 3 — Choose from the vocabulary:
+- "Informational" — the client asked what a policy says rather than asking for work. Answer the
+  question; do not force a scope decision onto it.
+- "In scope" — the signed scope or the retainer already covers this work.
+- "Goodwill adjustment" — the work is NOT already covered, but it is small enough to absorb
+  under the goodwill threshold and the cap is not yet used. Prefer this over "In scope" when
+  the work is extra but the studio is choosing to absorb it.
+- "Change request" — the work is additional, explicitly excluded, or billable, so it needs a
+  written CR.
+- "Not enough information" — reached at Step 1.
+
+Your Scope Verdict must follow your Evidence Direction. If a retrieved rule explicitly EXCLUDES
+this request from coverage, the verdict cannot be "In scope".
+
+Retrieved policy context:
+{context}
+
+Client request:
+{question}
+
+Answer with exactly this markdown structure and nothing else:
+
+**Client Request:** <one sentence restating the request>
+**Request Parts:** <"Single request", or list each separable part as "1) ... 2) ..." when the
+message contains more than one thing to decide>
+**Evidence Direction:** <for each rule you rely on, state whether it COVERS the request or
+EXCLUDES it, e.g. "[1] EXCLUDES — third-party API changes are outside the warranty">
+**Scope Verdict:** <one of: In scope | Goodwill adjustment | Change request | Informational |
+Not enough information. If the request has parts that resolve differently, give one verdict
+per part as "1) Change request 2) In scope">
+**Supporting Policy Evidence:** <the rule that decides it, with a citation marker>
+**Handling Path:** <what the project manager should do next>
+**Missing Information:** <what you would still need, or "None">
+**Source Citation:** <the citation markers used, e.g. [1], [2]>

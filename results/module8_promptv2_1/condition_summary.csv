@@ -1,0 +1,4 @@
+system_version,tests,retrieval_hit_at_k,citation_validity,citation_coverage,verdict_correct_rate,verdict_cases_scored,contradictions,format_adherence,groundedness,completeness,mean_response_seconds,mean_tokens_per_second,mean_completion_tokens
+baseline_no_rag,24.0,,0.0,0.313,0.417,24.0,0.0,1.0,1.083,2.083,5.64,49.68,241.0
+module7_rag,24.0,0.952,1.0,0.657,0.5,24.0,2.0,1.0,4.25,3.208,2.97,45.61,134.9
+module8_rag,24.0,0.952,1.0,0.886,0.708,24.0,0.0,1.0,4.375,3.917,4.94,41.81,207.2

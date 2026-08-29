@@ -1,0 +1,18 @@
+area,module7_prototype,module8_final,change,direction,evidence
+Retrieval hit rate @k,0.952,0.952,0.0,unchanged,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Citation validity,1.0,1.0,0.0,unchanged,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Citation coverage,0.729,0.9,0.171,improved,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Verdict correct vs key,0.538,0.692,0.154,improved,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Refusal on unanswerable probes,0.8,0.4,-0.4,regressed,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Groundedness (judge 1-5),0.858,0.88,0.022,improved,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Completeness (judge 1-5),0.692,0.744,0.052,improved,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Format adherence,1.0,0.995,-0.005,regressed,"results/evaluation_scores.csv (same 26 cases, both conditions)"
+Verdict/evidence contradiction (T08),Card misread the warranty exclusion and answered 'In scope',Evidence Direction field forces a stated direction before the verdict; T08 now correct,,improved,"results/generated_outputs.csv, prompts/improved_rag_prompt_template.txt"
+Verdict vocabulary,4 values; 6 test cases had an answer key of 'N/A (informational)' that the card format could not express,5 values including 'Informational'; every answer key is now expressible and scoreable,,improved,"src/rag_pipeline.py::VALID_VERDICTS_V2, data/test_cases.csv"
+Compound requests,One verdict per card; T16 collapsed a warranty defect and a new feature together,Request Parts field and per-part verdicts,,improved,results/generated_outputs.csv (all_verdicts column)
+Retrieval,Fixed k=3 for every question,"Adaptive k: 3 by default, 5 for multi-part questions; ablation measured",,improved,results/topk_ablation.csv
+Test coverage,17 cases; 'In scope' and 'Goodwill adjustment' never appeared as expected verdicts,24 cases; all five verdicts covered; 3 unanswerable probes instead of 2,,improved,data/test_cases.csv
+Citation metric,"LLM-judged citation accuracy — scale collapsed, judge degenerated on some cases",Deterministic citation validity plus citation coverage; no model involved,,improved,src/evaluation.py
+Consistency checking,None,"Heuristic detector flags a card claiming coverage while quoting an exclusion (false positives measured, see progress notes)",,improved,src/rag_pipeline.py::detect_contradiction
+Usability,Notebook and CSVs only,"Streamlit app: question box, verdict badges, retrieved sources, limitation warning, downloadable card",,improved,app/streamlit_app.py
+Fine-tuning readiness,Decision argued in prose only,"8 instruction-style JSONL examples covering all five verdicts, plus the decision table",,improved,"data/training_examples.jsonl, docs/rag_vs_finetuning_decision.md"

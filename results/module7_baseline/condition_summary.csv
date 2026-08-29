@@ -1,0 +1,3 @@
+system_version,tests,mean_citation_validity,mean_citation_accuracy,mean_groundedness,mean_completeness,verdict_correct_rate,judge_parse_failures,mean_format_adherence,share_with_citation,mean_response_seconds,mean_tokens_per_second,verdict_correct_rate_deterministic,verdict_cases_scored
+baseline_no_rag,17,0.0,1.0,1.0,2.176,0.467,0,1.0,0.706,7.143,39.081,0.636,11
+slm_plus_rag,17,1.0,1.938,4.875,3.812,0.9,0,1.0,1.0,4.087,31.758,0.909,11

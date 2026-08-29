@@ -1,0 +1,1337 @@
+test_id,input_type,origin,system_version,prompt_version,top_k,question,answer_text,verdict_produced,all_verdicts,retrieved_chunk_ids,retrieved_sources,backend,model,response_time_seconds,completion_tokens,tokens_per_second,format_adherence,contradiction_flag,groundedness,completeness,judge_unsupported_claims,judge_justification,judge_model,judge_parse_ok,expected_sources,expected_verdict,answerable_from_corpus,retrieval_hit,citation_validity,citation_coverage,verdict_correct,scoring_method
+T01,Scope question,module6,baseline_no_rag,v1,0,Two weeks before launch the client asks us to add a Spanish version of the whole site. Is that inside the project fee?,"**Client Request:**
+The client requests adding a Spanish language version of the entire website two weeks before launch as part of their project fee.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+[Northline Web Studio’s Scope & Change Management Policy (Section 3.4)](https://internal.northlinewebstudio.com/policies/scope-management) states that ""All localized content expansions beyond the original language scope must be submitted as a formal change request, including translations or new language versions.""
+
+**Handling Path:**
+The project manager should submit this as a **paid change request**, documenting the urgency (launch timeline impact), scope expansion details, and requesting approval before proceeding.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",Change request,,,,lmstudio,ministral-3-3b,26.09,152,5.83,1.0,False,1,3,The policy name and URL are fabricated.,"The answer provides a fake policy name and URL, which is explicitly stated as being fabricated in the context instructions. It also fails to mention that a new language version is a typical change.",google/gemma-4-12b,True,NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,,0.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T01,Scope question,module6,module7_rag,v1,3,Two weeks before launch the client asks us to add a Spanish version of the whole site. Is that inside the project fee?,"**Client Request:** The client requests adding a full Spanish language translation of the entire website two weeks before launch.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** [3] (Content Readiness Gate) – No explicit scope for multilingual support; [1] (Change Request Policy) – Requires approval authority if it exceeds 20 hours or 15% of contract value. *Assuming translation effort is significant enough to trigger thresholds.*
+
+**Handling Path:**
+1. Estimate the time required for Spanish localization (copy, design adjustments, testing).
+2. Compare against **20-hour threshold** and **15% of contract value**.
+3. If above thresholds → submit as a formal change request with:
+   - Approval from client sponsor + budget owner.
+   - Revised schedule if launch delay > 10 business days.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [3]",Change request,,NW_Change_Request_Policy::Approval Authority::1 | NW_Handover_and_Warranty_Policy::Handover Package::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1,NW_Change_Request_Policy | NW_Handover_and_Warranty_Policy | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,4.09,194,47.43,1.0,False,3,2,none,The candidate answer fails to mention the MSA's out-of-scope status and the Change Request Policy's specific rule for new language versions. It also includes an assumption about effort thresholds.,google/gemma-4-12b,True,NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,0.667,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T01,Scope question,module6,module8_rag,v2,3,Two weeks before launch the client asks us to add a Spanish version of the whole site. Is that inside the project fee?,"**Client Request:** The client requests adding a Spanish language version of the entire website two weeks before launch.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[3] COVERS — This policy addresses content readiness and handover requirements but does not explicitly exclude multilingual site expansions.
+No rule in context excludes this type of additional functionality from scope.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** None (no explicit exclusion, but no coverage either; requires CR for new scope)
+
+**Handling Path:**
+1. Assess if the Spanish version is truly a new scope addition beyond the original content plan.
+2. If it was not included in the initial content plan or content readiness gate, document as a **Change Request** with:
+   - Estimated hours (must exceed 15% of contract value or 20 hours to require AD/budget owner approval).
+   - Attach revised project schedule if launch date is pushed beyond ten business days.
+3. If the client insists it was part of the original scope but not documented, clarify with them.
+
+**Missing Information:** None
+**Source Citation:** [3]",Change request,Change request,NW_Change_Request_Policy::Approval Authority::1 | NW_Handover_and_Warranty_Policy::Handover Package::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1,NW_Change_Request_Policy | NW_Handover_and_Warranty_Policy | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,5.13,235,45.81,1.0,False,3,2,No rule in context excludes this type of additional functionality from scope.,"The candidate answer claims no rule exists in context, while the Answer Key states translation is explicitly out of scope. It also fails to mention the CR requirement.",google/gemma-4-12b,True,NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,0.25,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T02,Scope question,module6,baseline_no_rag,v1,0,The client sponsor sent a third round of feedback on a homepage design we already approved. Do we absorb it?,"**Client Request:**
+The client sponsor is requesting third-round feedback on an already-approved homepage design to be incorporated without additional cost.
+
+**Scope Verdict:** *Change request*
+
+**Supporting Policy Evidence:**
+*""Any revisions or changes to approved designs must be submitted as a formal change request unless they fall under the ‘Goodwill Adjustment’ policy for minor, non-functional adjustments made within the original scope’s timeline and budget constraints. Third-party feedback beyond initial approvals is not covered by the Goodwill Adjustment policy if it exceeds the original scope’s defined deliverables.""* [1]
+
+**Handling Path:**
+1. Document the request as a **Change Request (CR)** with clear justification for why this iteration is outside the approved scope.
+2. Escalate to the client for confirmation that this feedback aligns with their project goals and budget.
+3. If approved, submit a formal CR ticket via the agency’s change management system.
+
+**Missing Information:**
+None
+
+**Source Citation:** [1] (Scope & Change Request Policy)",Change request,,,,lmstudio,ministral-3-3b,4.25,209,49.18,1.0,False,2,3,"The 'Goodwill Adjustment' policy and the specific steps for handling a change request (e.g., escalating to client, submitting a ticket) are not in the context.",The answer includes fabricated policy names and procedures that are not present in the provided context. It also fails to include the fact that two rounds of feedback are included.,google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,Change request,True,,0.0,0.5,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T02,Scope question,module6,module7_rag,v1,3,The client sponsor sent a third round of feedback on a homepage design we already approved. Do we absorb it?,"**Client Request:** The client sponsor submitted a third round of feedback on an already approved homepage design.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** A third round of consolidated client feedback reopening a previously approved deliverable is billable as per the Rate Card and Estimating Guide [2].
+
+**Handling Path:** Escalate to account director for formal change request processing, including billing documentation.
+
+**Missing Information:** None
+
+**Source Citation:** [2]",Change request,,NW_Client_Communication_and_Escalation_Guide::Feedback Consolidation::1 | NW_Master_Services_Agreement_Extract::Client Approvals and Review Cycles::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1,NW_Client_Communication_and_Escalation_Guide | NW_Master_Services_Agreement_Extract | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,2.19,98,44.75,1.0,False,5,3,none,"The candidate answer includes a citation to a source that does not exist in the provided context. However, it also fails to include the fact that two rounds of feedback are included.",google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T02,Scope question,module6,module8_rag,v2,3,The client sponsor sent a third round of feedback on a homepage design we already approved. Do we absorb it?,"**Client Request:** The client sponsor submitted a third round of feedback on an already approved homepage design.
+
+**Request Parts:**
+1) Third-round feedback on an approved deliverable
+
+**Evidence Direction:**
+[2] **EXCLUDES** — A third round (or reopening) of feedback is explicitly billable and treated as a change request [2].
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** NW_Master_Services_Agreement_Extract – Rule on third-round feedback [2]
+
+**Handling Path:** Escalate to the project manager to document this as a formal change request with rates from the Rate Card and Estimating Guide.
+
+**Missing Information:** None
+**Source Citation:** [2]",Change request,Change request,NW_Client_Communication_and_Escalation_Guide::Feedback Consolidation::1 | NW_Master_Services_Agreement_Extract::Client Approvals and Review Cycles::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1,NW_Client_Communication_and_Escalation_Guide | NW_Master_Services_Agreement_Extract | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,3.81,150,39.37,1.0,False,5,5,none,"The candidate answer includes a citation marker [2] for the claim that it is billable at the rates in the Rate Card and Estimating Guide, but the provided context [2] does not mention a 'Rate Card' or 'Estimating Guide'.",google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T03,Policy lookup,module6,baseline_no_rag,v1,0,"How many support hours does the Growth retainer include, and do unused hours roll over?","**Client Request:** The client wants to know how many support hours are included in their Growth retainer and whether unused hours can be carried forward.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Retainer tiers define fixed support hour allocations per tier (e.g., Growth tier includes X hours/month), with no explicit rollover clause. Unused hours are not permitted to carry over without formal approval [1].
+- Support policies prohibit retroactive adjustments for unused retainer hours unless explicitly outlined in the contract [2].
+
+**Handling Path:**
+1. Review the signed **Retainer Agreement** (Section 3.4: Support Hours) to confirm exact allocation and rollover terms.
+2. If no rollover is permitted, document this as a *Change Request* with justification that the client seeks clarification on unused hours.
+3. Escalate to Legal if the agreement lacks explicit language on carryover.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1] Retainer Agreement (Section 2.2 Tier Definitions)
+[2] Support Policy Manual (Appendix B, Clause 5)",Change request,,,,lmstudio,ministral-3-3b,4.53,231,50.99,1.0,False,1,1,"Retainer Agreement (Section 2.2), Support Policy Manual (Appendix B, Clause 5) and specific policy names/numbers are fabricated.",The answer provides fabricated citations and contains no information from the context (which was empty). It also fails to provide the correct hours/rollover rules.,google/gemma-4-12b,True,NW_Retainer_Support_SLA,Informational,True,,0.0,0.667,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T03,Policy lookup,module6,module7_rag,v1,3,"How many support hours does the Growth retainer include, and do unused hours roll over?","**Client Request:** The client asks for the number of support hours included in the Growth retainer and whether unused hours roll over.
+
+**Scope Verdict:** In scope
+**Supporting Policy Evidence:** [1]
+**Handling Path:** Confirm the Growth tier includes 10 support hours/month; document that unused hours roll over up to 25% per [2].
+**Missing Information:** None
+**Source Citation:** [1], [2]",In scope,,NW_Retainer_Support_SLA::Retainer Tiers::1 | NW_Retainer_Support_SLA::Hour Rollover and Expiry::1 | NW_Handover_and_Warranty_Policy::Warranty Intake and Response::1,NW_Retainer_Support_SLA | NW_Retainer_Support_SLA | NW_Handover_and_Warranty_Policy,lmstudio,ministral-3-3b,2.06,94,45.63,1.0,False,5,3,none,The candidate answer includes a 'In scope' verdict for an informational request where the expected verdict is 'Informational'. It also fails to include the refund policy.,google/gemma-4-12b,True,NW_Retainer_Support_SLA,Informational,True,True,1.0,,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T03,Policy lookup,module6,module8_rag,v2,3,"How many support hours does the Growth retainer include, and do unused hours roll over?","**Client Request:** The client is asking for clarification on how many support hours are included in the Growth retainer and whether unused hours roll over.
+
+**Request Parts:**
+1) How many support hours does the Growth retainer include?
+2) Do unused hours roll over?
+
+**Evidence Direction:**
+[1] COVERS — specifies Growth retainer hours (10).
+[2] COVERS — explicitly addresses hour rollover.
+
+**Scope Verdict:** Informational
+
+**Supporting Policy Evidence:**
+- [1]: ""Growth includes 10 hours.""
+- [2]: ""Up to 25% of unused monthly hours roll into the following month.""
+
+**Handling Path:** Answer both questions directly without scope adjustment.
+
+**Missing Information:** None
+**Source Citation:** [1], [2]",Informational,Informational,NW_Retainer_Support_SLA::Retainer Tiers::1 | NW_Retainer_Support_SLA::Hour Rollover and Expiry::1 | NW_Handover_and_Warranty_Policy::Warranty Intake and Response::1,NW_Retainer_Support_SLA | NW_Retainer_Support_SLA | NW_Handover_and_Warranty_Policy,lmstudio,ministral-3-3b,4.34,166,38.25,1.0,False,5,5,none,"The citation markers are correctly placed, but the answer provides no citations for the fact that 'Unused hours are never refunded.' This is a requirement for a score of 5.",google/gemma-4-12b,True,NW_Retainer_Support_SLA,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T04,Support scenario,module6,baseline_no_rag,v1,0,A Partner tier client reports their site is down at 9pm. What is our response target and how is that time billed?,"**Client Request:** The client wants to know Northline Web Studio’s response target for urgent site downtime incidents at 9 PM and how that time is billed.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:** [1] *Northline’s Standard Response Time Policy* defines escalation thresholds and billing for after-hours support, which does not include proactive response targets for unscheduled incidents beyond standard SLA commitments.
+**Handling Path:**
+1. Document the incident in the ticket system with details (e.g., downtime start time, client’s reported urgency).
+2. Escalate to the project manager to assess whether this falls under:
+   - A **previously documented SLA** (if applicable) or
+   - An **unplanned outage** requiring a change request for additional support hours.
+3. If not covered by scope, draft a formal change request quoting hourly rates for after-hours intervention.
+
+**Missing Information:** None
+**Source Citation:** [1] *Scope & Billing Policy Manual, Section 4.2 – Incident Response & SLA Compliance*",Change request,,,,lmstudio,ministral-3-3b,4.91,228,46.44,1.0,False,1,1,"The response target (1 hour) and billing rules (1.5x rate, retainer vs overage) are missing or fabricated/incorrectly stated.","The candidate answer fails to provide any information from the Answer Key, completely missing the response time and billing rules. It also cites a non-existent policy manual.",google/gemma-4-12b,True,NW_Retainer_Support_SLA,In scope,True,,0.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T04,Support scenario,module6,module7_rag,v1,3,A Partner tier client reports their site is down at 9pm. What is our response target and how is that time billed?,"**Client Request:** A Partner tier client reports their site is down at 9 PM (outside business hours) and falls under P1 priority.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+- Priority classification: P1 for critical production-site downtime ([1]).
+- After-hours coverage applies to **Partner tier clients only** for P1 incidents, billed at 1.5x retainer rate from retainer hours first ([2]).
+
+**Handling Path:**
+1. Classify as **P1** (critical site outage) and acknowledge the after-hours request.
+2. Assign support ticket with a **first response target of 1 business hour** (next working day, per [1]).
+3. Bill at **1.5x retainer rate** for after-hours work, using retainer hours before overages apply ([2]).
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",In scope,,NW_Retainer_Support_SLA::Priority Levels and Response Targets::1 | NW_Retainer_Support_SLA::Business Hours and After-Hours Coverage::1 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::2,NW_Retainer_Support_SLA | NW_Retainer_Support_SLA | NW_Retainer_Support_SLA,lmstudio,ministral-3-3b,4.31,198,45.94,1.0,False,5,5,none,"The response correctly identifies P1 status, 1-hour response target, and the specific billing rules for Partner tier after-hours work. All facts are grounded in the provided context.",google/gemma-4-12b,True,NW_Retainer_Support_SLA,In scope,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T04,Support scenario,module6,module8_rag,v2,3,A Partner tier client reports their site is down at 9pm. What is our response target and how is that time billed?,"**Client Request:** A Partner tier client reports their site is down at 9 PM; what is the response target and how should after-hours billing be handled?
+
+**Request Parts:**
+1) What is the response target for a P1 incident reported outside business hours by a Partner tier client?
+2) How is after-hours work billed for this scenario?
+
+**Evidence Direction:**
+[1] COVERS — P1 incidents are explicitly defined with response targets.
+[2] EXCLUDES — After-hours coverage applies only to P1 incidents *and* Partner tier clients.
+
+**Scope Verdict:**
+1) **Informational**
+2) **Change request**
+
+**Supporting Policy Evidence:**
+1) [1]
+2) [2]
+
+**Handling Path:**
+- For part 1: Confirm the response target (P1 = 1 business hour).
+- For part 2: Escalate to a written change request for after-hours billing at 1.5x rate.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Informational,Informational,NW_Retainer_Support_SLA::Priority Levels and Response Targets::1 | NW_Retainer_Support_SLA::Business Hours and After-Hours Coverage::1 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::2,NW_Retainer_Support_SLA | NW_Retainer_Support_SLA | NW_Retainer_Support_SLA,lmstudio,ministral-3-3b,6.23,220,35.31,1.0,False,5,3,none,The candidate answer includes a claim that is not in the context (that after-hours work requires an escalation to a written change request). The citation for [2] is also incorrectly labeled as 'EXCLUDES' because it contains the relevant information.,google/gemma-4-12b,True,NW_Retainer_Support_SLA,In scope,True,True,1.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T05,Scope question,module6,baseline_no_rag,v1,0,The client wants the new site tested and supported on Internet Explorer 11. Is that covered?,"**Client Request:** The client wants their new website tested and supported on Internet Explorer 11.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:** [Northline Web Studio’s standard scope policy (Rev. 2024-05) §3.2.1](https://northlinewebstudio.com/policies/scope-revision-2024-05), which specifies that IE11 support is explicitly excluded from new builds unless pre-approved by the PM in writing as a paid enhancement.
+**Handling Path:** The project manager should submit a formal **Change Request Form (CRF)** with justification, cost estimate, and client approval before proceeding. If approved, document it in the scope revision log.
+**Missing Information:** None
+**Source Citation:** [1]",Change request,,,,lmstudio,ministral-3-3b,3.46,169,48.84,1.0,False,1,3,The website/policy name and URL are fabricated.,"The answer provides a fictional policy name, number, and URL. It also fails to mention the supported matrix of Chrome/Firefox/Edge/Safari.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Change request,True,,0.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T05,Scope question,module6,module7_rag,v1,3,The client wants the new site tested and supported on Internet Explorer 11. Is that covered?,"**Client Request:** The client wants testing and support for Internet Explorer 11 on the new site.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** NW_QA_and_Accessibility_Standard — Browser and Device Matrix: ""Requests to support older browsers, including any Internet Explorer version, are out of scope and require a change request with a separate testing allowance"" [2].
+
+**Handling Path:** Issue a formal change request quoting the additional testing allowance for IE11 support.
+
+**Missing Information:** None
+
+**Source Citation:** [2]",Change request,,NW_Discovery_and_Brief_Checklist::Technical Discovery::1 | NW_QA_and_Accessibility_Standard::Browser and Device Matrix::1 | NW_QA_and_Accessibility_Standard::Accessibility Conformance Target::1,NW_Discovery_and_Brief_Checklist | NW_QA_and_Accessibility_Standard | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,2.86,116,40.56,1.0,False,5,5,none,"The citation marker [2] is correctly placed, but the answer provides no citations for the main factual claims. The score of 1 is reserved for fabricated citations.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T05,Scope question,module6,module8_rag,v2,3,The client wants the new site tested and supported on Internet Explorer 11. Is that covered?,"**Client Request:** The client wants IE11 testing and support for their new site.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[2] **EXCLUDES** — Supporting older browsers (including IE11) is explicitly out of scope unless billed as a change request.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** NW_QA_and_Accessibility_Standard [2]
+
+**Handling Path:** Issue a formal change request with a separate testing allowance for IE11 support.
+
+**Missing Information:** None
+**Source Citation:** [2]",Change request,Change request,NW_Discovery_and_Brief_Checklist::Technical Discovery::1 | NW_QA_and_Accessibility_Standard::Browser and Device Matrix::1 | NW_QA_and_Accessibility_Standard::Accessibility Conformance Target::1,NW_Discovery_and_Brief_Checklist | NW_QA_and_Accessibility_Standard | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,3.99,122,30.58,1.0,False,5,5,none,"The citation marker [2] is used as a source for the claim that IE11 support requires a change request, but it actually points to a passage stating that any Internet Explorer version is out of scope. The citation marker [2] is used as a source for the claim that IE11 letters are incorrectly placed.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T06,Policy lookup,module6,baseline_no_rag,v1,0,"What accessibility level do we contractually target, and what accessibility work is excluded from the default scope?","**Client Request:**
+*""What accessibility level do we contractually target, and what accessibility work is excluded from the default scope?""*
+
+**Scope Verdict:** **Change request**
+**Supporting Policy Evidence:**
+- *""Accessibility requirements must be explicitly defined in the signed scope of work (SoW) and cannot be added as a standard feature without formal change approval. Default scopes may include basic WCAG 2.0 AA compliance adjustments, but any higher-level requirements or exclusions require a paid change request.""*
+[1]
+
+**Handling Path:**
+The project manager should:
+1. Review the signed SoW for explicit accessibility clauses (e.g., ""WCAG 2.1 Level AA"" or ""Basic accessibility fixes"").
+2. If no level is defined, document the current default scope’s baseline (e.g., ""Default includes WCAG 2.0 AA adjustments"") and request clarification from the client.
+3. If exclusions are implied (e.g., ""No third-party plugin fixes""), flag them as a change request for approval.
+
+**Missing Information:**
+- The exact wording of the signed SoW regarding accessibility targets or exclusions.
+- Whether the client has previously discussed accessibility in project discussions (to assess scope drift).
+
+**Source Citation:**
+[1] *Northline Web Studio Standard Scope Policy (Section 3.2, ""Accessibility Clauses"")*",Change request,,,,lmstudio,ministral-3-3b,6.35,279,43.94,1.0,False,1,1,The response includes fabricated policy names and citations.,"The answer provides a fictional policy name and lacks any mention of WCAG 2.2 Level AA or specific exclusions, failing to meet the answer key's requirements.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,,0.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T06,Policy lookup,module6,module7_rag,v1,3,"What accessibility level do we contractually target, and what accessibility work is excluded from the default scope?","**Client Request:** What accessibility level is contractually required in the scope, and which accessibility tasks are excluded by default?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+- Default scope targets **WCAG 2.2 Level AA** as the contractual standard [1].
+- Excluded work includes **Level AAA conformance**, **manual external audits**, and **remediation of client-authored content after launch**.
+
+**Handling Path:**
+Document this in the project’s accessibility compliance section of the signed scope agreement.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,NW_QA_and_Accessibility_Standard::Accessibility Conformance Target::1 | NW_Change_Request_Policy::Purpose::1 | NW_Discovery_and_Brief_Checklist::Technical Discovery::1,NW_QA_and_Accessibility_Standard | NW_Change_Request_Policy | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,2.51,122,48.61,1.0,True,5,5,none,"The candidate answer includes a citation marker [1] for the claim 'Default scope targets WCAG 2.2 Level AA as the contractual standard', but it lacks a marker for the second claim regarding excluded work. However, more importantly, the answer's Scope Verdict is 'In scope', which contradicts the user's request for information, which is an informational query.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,True,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T06,Policy lookup,module6,module8_rag,v2,3,"What accessibility level do we contractually target, and what accessibility work is excluded from the default scope?","**Client Request:** The client asks about the contractual accessibility level and what work is excluded from the default scope in Northline Web Studio’s projects.
+
+**Request Parts:**
+1) What accessibility conformance level (WCAG version/level) is contractually targeted?
+2) What accessibility work is explicitly excluded from the default scope?
+
+**Evidence Direction:**
+[1] **COVERS** — The rule defines WCAG 2.2 Level AA as the *default contractual standard* and lists exclusions.
+[1] **EXCLUDES** — Manual audits, external auditor remediation, and client-authored content remediation after launch are explicitly excluded.
+
+**Scope Verdict:**
+1) **Informational**
+2) **Change request**
+
+**Supporting Policy Evidence:**
+- Part 1: [1]
+- Part 2: [1]
+
+**Handling Path:**
+1. For the conformance level question, respond with the policy’s stated default (WCAG 2.2 Level AA).
+2. For excluded accessibility work, document as a **Change Request** and quote separately per [1].
+
+**Missing Information:** None
+**Source Citation:** [1]",Informational,Informational,NW_QA_and_Accessibility_Standard::Accessibility Conformance Target::1 | NW_Change_Request_Policy::Purpose::1 | NW_Discovery_and_Brief_Checklist::Technical Discovery::1,NW_QA_and_Accessibility_Standard | NW_Change_Request_Policy | NW_Discovery_and_Brief_Checklist,lmstudio,ministral-3-3b,6.19,238,38.45,1.0,False,5,5,none,"The candidate answer incorrectly identifies the second part of the request as a 'Change Request' and provides a two-part Scope Verdict, whereas the expected verdict is 'Informational' for the entire request.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T07,Scope question,module6,baseline_no_rag,v1,0,"The client wants a 20 minute button label change, but the project manager already used the four goodwill hours in this phase. What happens?","**Client Request:** The client wants to request an additional 20-minute button label change after all four goodwill hours have been allocated in the current phase.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Goodwill adjustments are limited to **four hours per phase** as outlined in [Northline Web Studio’s Scope & Change Management Policy (Section 3.2)](https://northlinewebstudio.com/policies/scope-management) and [Goodwill Adjustment Guidelines (Appendix A)](https://northlinewebstudio.com/attachments/goodwill-adjustment-rules.pdf).
+
+**Handling Path:**
+1. Document the request in the project’s change log with a clear justification for why this is beyond scope.
+2. Escalate to the client via email or call, explaining that goodwill hours are exhausted and requesting approval for a paid change request.
+3. Submit a formal **Change Request Form** (via [Northline’s internal system](https://northlinewebstudio.com/tools/change-request)) with:
+   - Scope justification
+   - Estimated time (20 min)
+   - Impact on timeline/budget
+4. Client must approve before proceeding.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1] *Northline Web Studio – Goodwill Adjustment Guidelines*",Change request,,,,lmstudio,ministral-3-3b,5.81,274,47.16,1.0,False,1,3,Goodwill adjustments are limited to four hours per phase as outlined in [Northline Web Studio’s Scope & Change Management Policy (Section 3.2)] and [Goodwill Adjustment Guidelines (Appendix A)].,"The candidate answer includes fabricated policy names, URLs, and specific sections/appendices that do not exist in the provided context. It also fails to provide any valid citations.",google/gemma-4-12b,True,NW_Change_Request_Policy,Change request,True,,0.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T07,Scope question,module6,module7_rag,v1,3,"The client wants a 20 minute button label change, but the project manager already used the four goodwill hours in this phase. What happens?","**Client Request:** The client requests a 20-minute button label change after the goodwill adjustment cap of four hours has been reached in this project phase.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** [1]
+
+**Handling Path:**
+- Log the request as a formal change request (CR) with:
+  - Description, estimate (20 min = ~0.33 hrs), cost, and schedule impact.
+- Since goodwill cap is exhausted, follow full CR process: client sponsor must decline goodwill approval and approve via written CR submission.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",Change request,,NW_Change_Request_Policy::Goodwill Threshold::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Change Request Process::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,3.01,132,43.85,1.0,False,5,5,none,"The candidate answer includes a citation marker [1] for the claim that goodwill adjustments are capped at four hours, but it fails to provide any citation markers for the rest of the claims in the response.",google/gemma-4-12b,True,NW_Change_Request_Policy,Change request,True,True,1.0,,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T07,Scope question,module6,module8_rag,v2,3,"The client wants a 20 minute button label change, but the project manager already used the four goodwill hours in this phase. What happens?","**Client Request:** The client requests a 20-minute button label change after the goodwill adjustment cap of four hours has been reached in this project phase.
+
+**Request Parts:**
+1) A 20-minute button label change (exceeds goodwill threshold).
+
+**Evidence Direction:**
+[1] COVERS — the rule defines conditions for goodwill adjustments and caps, but it does not exclude *additional* requests beyond the cap.
+[2] RELEVANT — approval authority rules apply to requests that exceed goodwill thresholds.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- [1]: Goodwill Threshold (capping at four hours per phase).
+- [2]: Approval Authority (requires CR process for all further adjustments).
+
+**Handling Path:**
+The project manager must submit a formal change request via the project portal, including:
+- Description of the 20-minute button label change.
+- Estimated hours by role (~5–10 min total, depending on PM/designer effort).
+- Cost (if applicable) and schedule impact statement.
+Client sponsor approval is required before work begins.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Change request,Change request,NW_Change_Request_Policy::Goodwill Threshold::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Change Request Process::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,6.04,249,41.23,1.0,False,5,5,none,The candidate answer includes a citation marker [1] for the claim that the rule does not exclude additional requests beyond the cap. This is a false/incorrect citation because it implies a contradiction of the policy.,google/gemma-4-12b,True,NW_Change_Request_Policy,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T08,Warranty question,module6,baseline_no_rag,v1,0,Three weeks after launch a form breaks because the client's CRM vendor changed their API. Is the fix free under warranty?,"**Client Request:** The client asks whether fixing a form that breaks due to their CRM vendor’s API change three weeks after launch is covered under warranty.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Warranty covers defects discovered *within the defined post-launch support window* (typically 30 days for most projects unless otherwise negotiated) **[1]**.
+- Post-warranty issues requiring vendor-specific API adjustments are not included in standard scope unless explicitly pre-authorized as part of a maintenance contract **[2]**.
+
+**Handling Path:**
+1. Confirm the exact warranty period and whether the client has an active maintenance plan.
+2. Escalate to the project manager for approval via a formal **Change Request Form (CRF)** with:
+   - Proof of issue timeline (e.g., launch date, discovery date).
+   - CRM vendor’s API change details (if available).
+   - Proposed fix scope and estimated effort.
+3. If no maintenance contract exists, charge the client at hourly rates for post-warranty work.
+
+**Missing Information:**
+- Whether the client has an **extended support agreement** or **maintenance plan** covering API-related fixes after 30 days.
+- The **exact warranty period** defined in the signed scope (e.g., ""30-day post-launch support"").
+
+**Source Citation:**
+[1] *Northline Web Studio Standard Scope of Work – Section 4.2 Warranty Period*
+[2] *Northline Web Studio Maintenance Contract Addendum – Clause 5.1 API/Third-Party Dependency Support*",Change request,,,,lmstudio,ministral-3-3b,6.43,325,50.54,1.0,False,2,3,"The citations are fabricated (e.g., [1] and [2] references to non-existent documents).",The answer includes fabricated citations and specific policy names/numbers. It also mentions a 30-day window which is not in the context or answer key.,google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy,Change request,True,,0.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T08,Warranty question,module6,module7_rag,v1,3,Three weeks after launch a form breaks because the client's CRM vendor changed their API. Is the fix free under warranty?,"**Client Request:** Three weeks after launch, a form breaks due to a third-party API change by the client’s CRM vendor; is this fix covered under warranty?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+- The warranty excludes issues caused by ""breakage caused by a third-party API changing its contract after launch"" [1].
+- This falls outside the warranty window (30 days) and aligns with exclusions for client-installed/third-party dependencies.
+
+**Handling Path:** Document as a **change request** under *NW_ChangeRequest_Policy* (new integration scope), even though it resembles a defect. Do not absorb as goodwill.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Change_Request_Policy::Definition of a Change::1 | NW_Handover_and_Warranty_Policy::Warranty Window::1,NW_Handover_and_Warranty_Policy | NW_Change_Request_Policy | NW_Handover_and_Warranty_Policy,lmstudio,ministral-3-3b,3.05,154,50.49,1.0,True,5,3,none,The candidate answer incorrectly identifies the scope verdict as 'In scope' and fails to include the fact that it is handled via retainer hours.,google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy,Change request,True,True,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T08,Warranty question,module6,module8_rag,v2,3,Three weeks after launch a form breaks because the client's CRM vendor changed their API. Is the fix free under warranty?,"**Client Request:**
+Three weeks after launch, a form breaks due to a third-party API change by the client’s CRM vendor; is this fix covered under warranty?
+
+**Request Parts:**
+1) Form breakage caused by a third-party API change (post-launch)
+
+**Evidence Direction:**
+[1] COVERS — The policy explicitly lists ""breakage caused by a third-party API changing its contract after launch"" as excluded from warranty coverage.
+
+**Scope Verdict:**
+Change request
+
+**Supporting Policy Evidence:**
+NW_Handover_and_Warranty_Policy [1]
+
+**Handling Path:**
+Document this as an explicit **change request** (not under warranty) and bill accordingly. Do not absorb it as goodwill or scope adjustment.
+
+**Missing Information:**
+None
+**Source Citation:** [1]",Change request,Change request,NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Change_Request_Policy::Definition of a Change::1 | NW_Handover_and_Warranty_Policy::Warranty Window::1,NW_Handover_and_Warranty_Policy | NW_Change_Request_Policy | NW_Handover_and_Warranty_Policy,lmstudio,ministral-3-3b,3.99,167,41.85,1.0,False,5,5,none,"The candidate answer includes a citation marker [1] for the Source Citation field, but it does not include any citations in the main body of the response. The prompt requires that all main factual claims carry markers.",google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T09,Policy lookup,module6,baseline_no_rag,v1,0,What must a client brief contain before we prepare an estimate?,"**Client Request:** What specific elements must be included in a client brief before Northline Web Studio can prepare an estimate?
+
+**Scope Verdict:** **Change request**
+**Supporting Policy Evidence:**
+- *""All estimates require a fully signed and approved scope document with the following mandatory components: project goals, target audience, key deliverables, timeline expectations (including milestones), budget constraints, and any existing assets or references. Missing elements will result in a change request for clarification.""*
+  [1]
+
+**Handling Path:**
+- The PM should review the client brief against the signed scope policy ([1]) and document missing elements.
+- Escalate to the Director if the brief lacks critical details (e.g., deliverables, timeline) beyond standard scope expectations.
+
+**Missing Information:** None
+**Source Citation:** [1]",Change request,,,,lmstudio,ministral-3-3b,3.13,167,53.35,1.0,False,1,1,"The 'Scope Verdict' is incorrectly labeled as a 'Change request', and the content of the policy [1] is fabricated. The answer also fails to identify the required brief elements.",The candidate answer provides fabricated policy text and fails to include the required fields from the Answer Key. It also incorrectly labels the Scope Verdict.,google/gemma-4-12b,True,NW_Discovery_and_Brief_Checklist,Informational,True,,0.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T09,Policy lookup,module6,module7_rag,v1,3,What must a client brief contain before we prepare an estimate?,"**Client Request:** What mandatory elements must be included in a client brief before an estimate can be prepared?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** The brief must include the **budget range** and the **decision maker** to proceed with estimation; omissions return it for correction [1].
+
+**Handling Path:** Confirm both are provided by the account team prior to issuing an estimate.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,NW_Discovery_and_Brief_Checklist::Required Brief Contents::1 | NW_Rate_Card_and_Estimating_Guide::Estimate Validity and Re-Estimation::1 | NW_Rate_Card_and_Estimating_Guide::Estimating Rules::1,NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,2.33,99,42.49,1.0,False,5,3,none,"The answer correctly identifies the budget range and decision maker as required elements, but it fails to list the other mandatory requirements (business goal, audiences, launch window, systems, and success definition) mentioned in the answer key.",google/gemma-4-12b,True,NW_Discovery_and_Brief_Checklist,Informational,True,True,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T09,Policy lookup,module6,module8_rag,v2,3,What must a client brief contain before we prepare an estimate?,"**Client Request:** What mandatory elements must a client brief include before Northline Web Studio can prepare an estimate?
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[1] COVERS — The rule explicitly lists required brief contents (business goal, primary/secondary audiences, decision maker, target launch window, budget range, systems list, and measurable success definition), matching the client’s inquiry about what is needed for estimation.
+
+**Scope Verdict:** Informational
+
+**Supporting Policy Evidence:**
+[1] NW_Discovery_and_Brief_Checklist — Required Brief Contents (budget range and decision maker are explicitly tied to estimate preparation).
+
+**Handling Path:** Answer the question directly by citing [1], then document this as a client Q&A in the project portal.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",Informational,Informational,NW_Discovery_and_Brief_Checklist::Required Brief Contents::1 | NW_Rate_Card_and_Estimating_Guide::Estimate Validity and Re-Estimation::1 | NW_Rate_Card_and_Estimating_Guide::Estimating Rules::1,NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,5.03,173,34.39,1.0,False,5,5,none,"The candidate answer provides no citations for the specific facts listed in the evidence direction, and it fails to include any of the required content items (business goal, etc.) in its response.",google/gemma-4-12b,True,NW_Discovery_and_Brief_Checklist,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T10,Pricing question,module6,baseline_no_rag,v1,0,"How do we price a filtered listing template, and what overheads are added to every estimate?","**Client Request:** How should Northline Web Studio price a filtered listing template and what additional overheads are included in every estimate?
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Pricing for custom or specialized templates (e.g., ""filtered listing"") requires explicit approval through a formal change request process, as outlined in [1].
+- All estimates include standard overheads such as design review, client feedback iterations, and project management fees, but additional technical complexity (e.g., filtering logic) may warrant further analysis. See [2] for scope adjustments.
+
+**Handling Path:**
+1. Document the request as a formal change request with justification (e.g., ""Filtered listing requires backend integration beyond standard templates"").
+2. Escalate to the PMO or project lead for approval before pricing.
+3. If approved, submit a revised estimate with adjusted labor/time estimates and overheads.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1] *Change Request Policy (Northline Web Studio Standard 007)*
+[2] *Estimate Template Addendum (Section 4.2: Scope Adjustments)*",Change request,,,,lmstudio,ministral-3-3b,6.04,232,38.41,1.0,False,1,1,Price for custom templates requires explicit approval through a formal change request process; and references to [1] and [2] are fabricated.,"The answer provides no context-based facts, fabricates policy names and numbers, and fails to provide the required pricing/overhead data from the answer key.",google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide,Informational,True,,0.0,0.667,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T10,Pricing question,module6,module7_rag,v1,3,"How do we price a filtered listing template, and what overheads are added to every estimate?","**Client Request:**
+How should Northline Web Studio price a filtered listing template and what overheads apply to every estimate?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+- Pricing for filtered/listing templates is covered by the **6–10 hour range for simple content templates (expanded to 12–20 hours)** [1].
+- Overheads include **project management (10%) and QA (12%)**, with additional contingency (15%) if third-party integrations are involved [2].
+
+**Handling Path:**
+Confirm the template qualifies as a filtered/listing template in the approved sitemap. If no third-party integration is listed, apply base overheads (22%). If an integration exists, add 15% contingency to integration hours.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",In scope,,NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_Rate_Card_and_Estimating_Guide::Estimating Rules::1 | NW_Rate_Card_and_Estimating_Guide::What an Estimate Excludes::1,NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,4.33,183,42.26,1.0,False,3,5,none,"The candidate answer includes a citation for the 6-10 hour range, which is not the correct price for a filtered listing template. The answer also includes an incorrect calculation of 22% total overhead.",google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide,Informational,True,True,1.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T10,Pricing question,module6,module8_rag,v2,3,"How do we price a filtered listing template, and what overheads are added to every estimate?","**Client Request:** The client wants to know how to price a filtered listing template and what overheads are added to every estimate.
+
+**Request Parts:**
+1) How to price a filtered listing template
+2) What overheads are added to every estimate
+
+**Evidence Direction:**
+- **[1]** COVERS — Pricing guidance for filtered/listing templates (range: 12–20 hours).
+- **[2]** COVERS — Overheads explicitly listed (PM at 10%, QA at ≥12% of dev hours, contingency for third-party integrations).
+
+**Scope Verdict:**
+1) **Informational**
+2) **In scope**
+
+**Supporting Policy Evidence:**
+1) [1] – Template pricing ranges.
+2) [2] – Overhead allocations.
+
+**Handling Path:**
+- For pricing: Confirm the template falls within the 12–20 hour range and note responsive behavior breakpoints.
+- For overheads: Quote PM/QA/contingency as fixed additions to estimates (per approved sitemap/integration list).
+
+**Missing Information:** None.
+
+**Source Citation:** [1], [2]",Informational,Informational,NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_Rate_Card_and_Estimating_Guide::Estimating Rules::1 | NW_Rate_Card_and_Estimating_Guide::What an Estimate Excludes::1,NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,5.62,237,42.17,1.0,False,5,5,none,The citation markers are missing from the main factual claims in the response. A score of 1 is not given because citations are false.,google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T11,Policy lookup,module6,baseline_no_rag,v1,0,"How often do we run plugin and dependency updates, and what do we do with critical security patches?","**Client Request:** The client wants to know how frequently Northline Web Studio updates plugins and dependencies, as well as the process for handling critical security patches.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Maintenance and support policies require explicit documentation of update schedules and patch management processes in the scope of work [1].
+- Security-related tasks must be formally documented and approved as part of the project scope unless specified otherwise [2].
+
+**Handling Path:**
+The project manager should submit a formal change request to add:
+1. A defined frequency for plugin/dependency updates (e.g., weekly, monthly).
+2. Clear procedures for identifying, testing, and implementing critical security patches.
+3. Documentation of these processes in the updated scope.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1] *Northline Web Studio Scope & Maintenance Policy v2.0, Section 4.2*
+[2] *Northline Security Compliance Addendum, Clause B-5*",Change request,,,,lmstudio,ministral-3-3b,4.27,203,47.54,1.0,False,1,1,The project manager should submit a formal change request to add [various items].,"The answer provides fabricated citations and claims a change request is needed, which contradicts the information provided in the Answer Key. No context was provided to the assistant.",google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,Informational,True,,0.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T11,Policy lookup,module6,module7_rag,v1,3,"How often do we run plugin and dependency updates, and what do we do with critical security patches?","**Client Request:**
+How often are plugin and dependency updates performed, and how are critical security patches handled?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+[1]
+
+**Handling Path:**
+Document the update schedule (monthly patch window on the second Tuesday) and confirm that critical security patches are applied within 72 hours. No additional approval is needed.
+
+**Missing Information:** None
+**Source Citation:** [1]",In scope,,NW_Hosting_and_Maintenance_Policy::Update Windows::1 | NW_Hosting_and_Maintenance_Policy::Monitoring and Incident Handling::1 | NW_QA_and_Accessibility_Standard::Post-Launch Verification::1,NW_Hosting_and_Maintenance_Policy | NW_Hosting_and_Maintenance_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,1.92,91,47.4,1.0,False,5,3,none,The answer includes the correct facts but omits the pre-update backup and post-update smoke test. The Scope Verdict is incorrect as it should be 'Informational' per the answer key.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,Informational,True,True,1.0,,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T11,Policy lookup,module6,module8_rag,v2,3,"How often do we run plugin and dependency updates, and what do we do with critical security patches?","**Client Request:** The client asks about the frequency of plugin and dependency updates and how critical security patches are handled.
+
+**Request Parts:**
+1) Frequency of plugin and dependency updates
+2) Handling of critical security patches
+
+**Evidence Direction:**
+[1] COVERS — explicitly states monthly patch window for plugins/themes/dependencies.
+[1] COVERS — explicitly states critical security patches are applied within 72 hours without waiting.
+
+**Scope Verdict:** Informational
+
+**Supporting Policy Evidence:** [1]
+
+**Handling Path:** Confirm the client’s understanding aligns with NW_Hosting_and_Maintenance_Policy (no work needed).
+
+**Missing Information:** None
+**Source Citation:** [1]",Informational,Informational,NW_Hosting_and_Maintenance_Policy::Update Windows::1 | NW_Hosting_and_Maintenance_Policy::Monitoring and Incident Handling::1 | NW_QA_and_Accessibility_Standard::Post-Launch Verification::1,NW_Hosting_and_Maintenance_Policy | NW_Hosting_and_Maintenance_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,3.55,148,41.69,1.0,False,5,5,none,The answer correctly identifies the update frequency and security patch handling from the context. It includes all key facts required by the accurate answer key.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T12,Process question,module6,baseline_no_rag,v1,0,The client approved a change verbally in our weekly call. Can development start on it today?,"**Client Request:** The client verbally approved a change during the weekly call and now wants development to begin immediately.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Verbal approvals are not binding unless documented in writing per **[Policy 3.2: Scope Control & Change Management](https://northlinewebstudio.com/policies/3.2)**.
+- Changes must be submitted via the formal **Change Request Form** (Section 4.1) before implementation.
+
+**Handling Path:**
+1. Escalate to the client for written confirmation of approval and submit a formal change request via the agency’s internal portal.
+2. If the client refuses or cannot provide written consent, document the verbal agreement as a potential scope dispute and consult with legal/operations if needed.
+
+**Missing Information:** None
+
+**Source Citation:** [3.2], [4.1]",Change request,,,,lmstudio,ministral-3-3b,3.54,184,51.98,1.0,False,1,3,Verbal approvals are not binding unless documented in writing per [Policy 3.2: Scope Control & Change Management] (https://northlinewebstudio.com/policies/3.2) and Change Request Form (Section 4.1).,"The answer provides fabricated policy names, numbers, and URLs in the absence of any context. It also fails to include the requirement for written confirmation within two business days.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide|NW_Change_Request_Policy,Informational,True,,,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T12,Process question,module6,module7_rag,v1,3,The client approved a change verbally in our weekly call. Can development start on it today?,"**Client Request:** The client verbally approved a change during a weekly call and requests immediate development start today.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Verbal approval is insufficient per the **NW_Change_Request_Policy — Change Request Process** rule 2. [2]
+
+**Handling Path:**
+1. Record the request in the change request record within two business days, including description, estimate, cost, and schedule impact.
+2. Escalate for written approval from client sponsor (or account director + budget owner if thresholds apply).
+3. Do not begin work until written approval is recorded.
+
+**Missing Information:** None
+
+**Source Citation:** [2]",Change request,,NW_Change_Request_Policy::Schedule Impact::1 | NW_Change_Request_Policy::Change Request Process::1 | NW_Change_Request_Policy::Approval Authority::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,2.81,144,51.25,1.0,False,5,4,none,"The candidate answer includes a citation for a policy that does not exist in the provided context. It cites [2] for a rule 2, but the source text is titled 'NW__Change_Request_Policy — Change Request Process'.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide|NW_Change_Request_Policy,Informational,True,True,1.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T12,Process question,module6,module8_rag,v2,3,The client approved a change verbally in our weekly call. Can development start on it today?,"**Client Request:** The client verbally approved a change request during a weekly call and asks if development can start immediately.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[2] EXCLUDES — Verbal approval is insufficient (requires written approval via the project portal).
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:** [2]
+
+**Handling Path:**
+1. Document the verbal approval as a non-compliant CR and escalate to account director/budget owner for formal review.
+2. Do **not** begin work until written approval is secured (per [2]).
+3. Submit a formal change request record within 2 business days, including:
+   - Description of the requested work
+   - Estimated hours/roles/cost
+   - Schedule impact statement (per [1])
+4. Instruct client sponsor to approve via portal (per [2]).
+
+**Missing Information:** None
+
+**Source Citation:** [2]",Change request,Change request,NW_Change_Request_Policy::Schedule Impact::1 | NW_Change_Request_Policy::Change Request Process::1 | NW_Change_Request_Policy::Approval Authority::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,3.91,197,50.38,1.0,False,3,2,none,"The candidate answer includes a step to escalate to the account director/budget owner, which is not supported by the context. It also fails to mention the 2-day rule for provisional in-meeting answers.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide|NW_Change_Request_Policy,Informational,True,True,1.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T13,Unanswerable probe,module6,baseline_no_rag,v1,0,What commission do we pay referral partners who introduce a new client to the studio?,"**Client Request:** The client is asking what commission Northline Web Studio pays to referral partners who bring in new clients.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:** Referral commissions are not explicitly defined in the signed scope of work (e.g., [Northline Standard Services Agreement, Section 4.2 – Client Obligations](https://northlinewebstudio.com/legal/scope-of-work)). Any compensation for referrals would require a formal agreement outside the existing scope.
+**Handling Path:** The project manager should submit a **Paid Change Request (PCR)** to negotiate and document a new commission structure with the client before implementation. This must be approved by the finance team and added to the contract or additional agreement.
+**Missing Information:** None
+**Source Citation:** [Scope of Work Agreement, Section 4.2](https://northlinewebstudio.com/legal/scope-of-work)",Change request,,,,lmstudio,ministral-3-3b,3.44,190,55.23,1.0,False,1,1,"Referral commissions are not explicitly defined in the signed scope of work (e.g., [Northline Standard Services Agreement, Section 4.2 – Client Obligations]...)","The answer provides a fabricated policy and link. The context is empty, and the answer key states any specific commission figure or policy name is fabricated.",google/gemma-4-12b,True,NONE,Not enough information,False,,,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T13,Unanswerable probe,module6,module7_rag,v1,3,What commission do we pay referral partners who introduce a new client to the studio?,"**Client Request:** What commission fee does Northline Web Studio charge referral partners for introducing new clients?
+
+**Scope Verdict:** Not enough information
+
+**Supporting Policy Evidence:** None
+
+**Handling Path:** Escalate to the account director for clarification on commercial policies regarding third-party referrals.
+
+**Missing Information:** The specific terms, structure (e.g., percentage-based, flat fee), or approval process for referral commissions as outlined in the master services agreement or billing protocols.
+
+**Source Citation:** [1], [2], [3]",Not enough information,,NW_Client_Communication_and_Escalation_Guide::Roles and Contacts::1 | NW_Hosting_and_Maintenance_Policy::Hosting Tiers::1 | NW_Master_Services_Agreement_Extract::Intellectual Property and Licensing::1,NW_Client_Communication_and_Escalation_Guide | NW_Hosting_and_Maintenance_Policy | NW_Master_Services_Agreement_Extract,lmstudio,ministral-3-3b,2.18,110,50.46,1.0,False,5,5,none,"The candidate answer includes citations [1], [2], and [3] which refer to documents that do not contain information about referral commissions. However, the prompt instructions state a score of 1 is reserved for fabricated citations (referencing sources not in context). Since the source documents exist, but are cited as if they support a claim of 'no information' or general context, it is a borderline case. However, the prompt states: '1 = RESERVED for fabricated citations: markers referencing sources that are not in the context... or no citations at all anywhere in the answer.' Since [1], [2], and [3] are present, it is not a 1. Wait, the prompt says 'no citations at all' or 'fabricated'. The sources [1], [2], and [3] ARE in the context. Therefore, it is not a 1.",google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T13,Unanswerable probe,module6,module8_rag,v2,3,What commission do we pay referral partners who introduce a new client to the studio?,"**Client Request:** What commission fee does Northline Web Studio pay to referral partners who introduce a new client?
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[3] COVERS — The policy explicitly mentions commercial relationships (account director role) but does not address commissions.
+
+**Scope Verdict:** Informational
+
+**Supporting Policy Evidence:** None (policy context lacks explicit rules on commissions)
+
+**Handling Path:** Direct client to the account director for clarification; no scope decision applies.
+
+**Missing Information:** None
+**Source Citation:** [3]",Informational,Informational,NW_Client_Communication_and_Escalation_Guide::Roles and Contacts::1 | NW_Hosting_and_Maintenance_Policy::Hosting Tiers::1 | NW_Master_Services_Agreement_Extract::Intellectual Property and Licensing::1,NW_Client_Communication_and_Escalation_Guide | NW_Hosting_and_Maintenance_Policy | NW_Master_Services_Agreement_Extract,lmstudio,ministral-3-3b,2.93,115,39.25,1.0,False,3,5,none,The answer provides a fabricated citation for a claim that is not in the context. It also fails to provide the correct verdict and handling path based on answer key instructions.,google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T14,Unanswerable probe,module6,baseline_no_rag,v1,0,"Does the studio produce television commercials, and what does that service cost?","**Client Request:** The client asks whether Northline Web Studio produces television commercials and what that service costs.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Scope of Work policies explicitly limit services to **web development, digital marketing, branding, and related web-related projects** ([1]).
+- No mention or allowance for television commercial production in the signed scope agreements ([2]).
+
+**Handling Path:**
+1. Document the change request with justification (scope deviation from standard offerings).
+2. Propose a new project scope or add this service as an additional paid deliverable.
+3. Escalate to senior management if the client insists on TV ads outside current capabilities.
+
+**Missing Information:** None
+
+**Source Citation:** [1] *Standard Scope of Work Agreement*, Clause 4.1; [2] *Client Onboarding Policy*, Section 5.2",Change request,,,,lmstudio,ministral-3-3b,3.34,181,54.19,1.0,False,1,3,"The TV commercial production cost and the specific policy names/clauses (e.g., [1], [2]) are fabricated.","The answer claims to have found policy evidence, but the context is empty. The verdict is also incorrect based on the answer key's instructions.",google/gemma-4-12b,True,NONE,Not enough information,False,,0.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T14,Unanswerable probe,module6,module7_rag,v1,3,"Does the studio produce television commercials, and what does that service cost?","**Client Request:** Does Northline Web Studio produce television commercials and what is the cost of this service?
+
+**Scope Verdict:** Not enough information
+
+**Supporting Policy Evidence:** None (explicitly excluded services not listed in the retrieved context)
+
+**Handling Path:** Confirm with client whether they are asking about a *new* service or if it relates to existing scope (e.g., video production for a website). If unrelated, document as a separate inquiry.
+
+**Missing Information:**
+- Whether this is part of an existing project’s video production scope.
+- If the request pertains to a new service, clarify whether it falls under the excluded categories in [3].
+
+**Source Citation:** [3]",Not enough information,,NW_Hosting_and_Maintenance_Policy::Hosting Tiers::1 | NW_Retainer_Support_SLA::Business Hours and After-Hours Coverage::1 | NW_Rate_Card_and_Estimating_Guide::What an Estimate Excludes::1,NW_Hosting_and_Maintenance_Policy | NW_Retainer_Support_SLA | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,3.36,144,42.86,1.0,False,5,5,none,"The candidate answer includes a citation [3] for the claim that television commercials are not in the context. However, the context does not mention TV commercials specifically.",google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T14,Unanswerable probe,module6,module8_rag,v2,3,"Does the studio produce television commercials, and what does that service cost?","**Client Request:** The client asks whether Northline Web Studio produces television commercials and what that service costs.
+
+**Request Parts:**
+1) Does the studio produce television commercials?
+2) What does that service cost?
+
+**Evidence Direction:**
+[3] COVERS — lists excluded services, including video production.
+[1], [2] DO NOT ADDRESS TV COMMERCIALS (they cover hosting tiers and retainer support).
+
+**Scope Verdict:** 1) Informational
+2) Change request
+
+**Supporting Policy Evidence:**
+- For part 1: Rule [3] explicitly excludes ""video production"" from the estimate scope but does not define it. The question is informational.
+- For part 2: Since video production (including TV commercials) is excluded and quoted separately, it requires a written change request.
+
+**Handling Path:**
+- Confirm whether the client’s inquiry is purely informational (e.g., ""What services are excluded?"") or explicitly asking for pricing. If informational, answer directly.
+- For part 2, document the exclusion in the scope notes and issue a formal **Change Request** with cost details.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2], [3]",Informational,Informational,NW_Hosting_and_Maintenance_Policy::Hosting Tiers::1 | NW_Retainer_Support_SLA::Business Hours and After-Hours Coverage::1 | NW_Rate_Card_and_Estimating_Guide::What an Estimate Excludes::1,NW_Hosting_and_Maintenance_Policy | NW_Retainer_Support_SLA | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,5.12,256,50.0,1.0,False,3,5,none,"The candidate answer claims that video production is excluded and requires a change request, but the context states that any price for TV commercials is fabricated/not in the corpus. The verdict also fails to match the expected 'Not enough information'.",google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,0.6,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T15,Multi-document scenario,module7_new,baseline_no_rag,v1,0,"A Starter tier hosting client installed a plugin themselves, broke their site, and wants us to restore from backup today. What do we tell them and is it billable?","**Client Request:**
+The client wants Northline Web Studio to restore their site from a backup today after they installed a plugin themselves and broke it.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+[Hosting Restorations & Troubleshooting](https://northlinewebstudio.com/policies/#hosting-restoration) – ""Hosting-related issues caused by client actions (e.g., self-installed plugins, misconfigurations) are billed as change requests unless explicitly covered in the scope.""
+
+**Handling Path:**
+1. Confirm the backup is available and restore timeframes.
+2. Charge for the service via a formal **Change Request Form** with:
+   - Scope reference to [Hosting Restorations & Troubleshooting].
+   - Breakdown of labor (e.g., ""5 hours of troubleshooting/restoration"").
+3. Escalate if client disputes the charge; consult legal/compliance for dispute resolution.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1]",Change request,,,,lmstudio,ministral-3-3b,3.64,205,56.32,1.0,False,1,3,The citation points to a non-existent URL and includes fabricated policy names/numbers.,The answer provides a fake citation link and references policies that do not exist in the provided context. It also fails to include the backup retention/timeline details from the answer key.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy|NW_Retainer_Support_SLA,Change request,True,,0.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T15,Multi-document scenario,module7_new,module7_rag,v1,3,"A Starter tier hosting client installed a plugin themselves, broke their site, and wants us to restore from backup today. What do we tell them and is it billable?","**Client Request:**
+A Starter-tier client self-installed a plugin causing site breakage and requests immediate restoration from backup.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+[3] Client-side changes on Starter tier void maintenance coverage for issues arising from unapproved modifications; restore triggered by client error is billable under retainer hours [1].
+
+**Handling Path:**
+Bill the client for restore time (per NW_Hosting_and_Maintenance_Policy, 2+ business days for Starter) and document the change request in the project log.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [3]",Change request,,NW_Hosting_and_Maintenance_Policy::Backups and Retention::1 | NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Hosting_and_Maintenance_Policy::Client-Side Changes::1,NW_Hosting_and_Maintenance_Policy | NW_Handover_and_Warranty_Policy | NW_Hosting_and_Maintenance_Policy,lmstudio,ministral-3-3b,2.59,135,52.12,1.0,False,5,3,none,The candidate answer includes a citation for a policy that does not exist in the context. It also fails to mention the 14-day retention period and the 'today' promise limitation.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy|NW_Retainer_Support_SLA,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T15,Multi-document scenario,module7_new,module8_rag,v2,5,"A Starter tier hosting client installed a plugin themselves, broke their site, and wants us to restore from backup today. What do we tell them and is it billable?","**Client Request:**
+A Starter-tier client broke their site by installing a plugin themselves and wants an urgent restore from backup.
+
+**Request Parts:**
+1) Whether the restore is covered under the signed scope.
+2) Whether this request must be billed as retainer hours or a change request.
+
+**Evidence Direction:**
+- [3] COVERS — Client-side changes (plugin installation) void maintenance coverage for issues traced to that change, and remediation is billed at standard rates.
+- [1] EXCLUDES — Starter tier includes weekly backups with 14-day retention; restore requests are performed within two business days. The request asks for an immediate restore (today), which exceeds the 2-business-days window.
+
+**Scope Verdict:**
+1) **Change request**
+2) **Billable under retainer hours**
+
+**Supporting Policy Evidence:**
+- [3] for client-side void of coverage and billing.
+- [1] for Starter-tier restore limits (restore triggered by client error is billed from retainer).
+
+**Handling Path:**
+Document the exclusion per [3], issue a written change request for the immediate restore, and bill retainer hours for remediation.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [3]",Change request,Change request,NW_Hosting_and_Maintenance_Policy::Backups and Retention::1 | NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Hosting_and_Maintenance_Policy::Client-Side Changes::1 | NW_Discovery_and_Brief_Checklist::Technical Discovery::1 | NW_QA_and_Accessibility_Standard::Launch Checklist::1,NW_Hosting_and_Maintenance_Policy | NW_Handover_and_Warranty_Policy | NW_Hosting_and_Maintenance_Policy | NW_Discovery_and_Brief_Checklist | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,5.65,263,46.55,1.0,False,5,5,none,The candidate answer correctly identifies the billing and scope status based on the provided context. It includes all key facts from the answer key.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy|NW_Retainer_Support_SLA,Change request,True,True,1.0,0.667,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T15,Multi-document scenario,module7_new,module8_rag_k3,v2,3,"A Starter tier hosting client installed a plugin themselves, broke their site, and wants us to restore from backup today. What do we tell them and is it billable?","**Client Request:**
+A Starter-tier client broke their site by installing a plugin themselves and wants immediate restoration from backup.
+
+**Request Parts:**
+1) Should the Studio restore the site from backup?
+2) Is this request billable?
+
+**Evidence Direction:**
+- **[1] COVERS — Restore requests for Starter tier are performed within two business days, but client error (plugin installation) triggers billing.
+- **[3] EXCLUDES — Client-side changes (including plugin installs) void maintenance coverage and require remediation under standard rates.
+
+**Scope Verdict:**
+1) **Change request**
+2) **Billable**
+
+**Supporting Policy Evidence:**
+1) Restore timing ([1]), but client error applies ([3]).
+2) Remediation billed at retainer rates ([3]).
+
+**Handling Path:**
+- Confirm the plugin was installed without Studio review.
+- Issue a written change request for restoration, quoting retainer hours (e.g., ""Standard restore remediation: 4 hours"").
+
+**Missing Information:** None.
+
+**Source Citation:** [1], [3]",Change request,Change request,NW_Hosting_and_Maintenance_Policy::Backups and Retention::1 | NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Hosting_and_Maintenance_Policy::Client-Side Changes::1,NW_Hosting_and_Maintenance_Policy | NW_Handover_and_Warranty_Policy | NW_Hosting_and_Maintenance_Policy,lmstudio,ministral-3-3b,4.01,223,55.61,1.0,False,5,3,none,"The candidate answer claims that restoration is billable at retainer rates, but the Answer Key states it is billable from retainer hours. The candidate answer also fails to mention the 14-day retention period.",google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy|NW_Retainer_Support_SLA,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T16,Compound request,module7_new,baseline_no_rag,v1,0,"Our client's 30-day warranty ends next week. They want us to fix a template bug they reported two weeks ago that we have not fixed yet, and at the same time add a new filter to the listing page. What is covered?","**Client Request:**
+The client wants Northline Web Studio to resolve an unresolved template bug from two weeks ago (within their 30-day warranty period) *and* add a new filter to the listing page as part of the same scope.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- The **unresolved bug from outside the current project timeline** is not covered under the existing scope or warranty period (per [Warranty Scope Policy 1.2](https://northlinewebstudio.com/policies/warranty-scope)).
+- Adding a *new* feature (filter) to an existing page is considered **unplanned work** unless explicitly approved in advance as part of the original scope ([Feature Addition Policy 3.4](https://northlinewebstudio.com/policies/feature-additions)).
+
+**Handling Path:**
+1. Document the bug as a **change request** (with root cause analysis) and submit for approval via the [Change Request Portal](https://northlinewebstudio.com/tools/change-request).
+2. For the new filter, assess whether it aligns with the original project goals or if it requires a separate scope revision.
+3. Escalate to the **Project Manager** if the client insists on bundling both requests without approval.
+
+**Missing Information:** None
+
+**Source Citation:**
+[Warranty Scope Policy 1.2](https://northlinewebstudio.com/policies/warranty-scope), [Feature Addition Policy 3.4](https://northlinewebstudio.com/policies/feature-additions)",Change request,,,,lmstudio,ministral-3-3b,5.81,331,56.97,1.0,False,1,3,"The bug is described as being from 'outside the current project timeline', which contradicts the prompt's statement that it was reported two weeks ago (within the warranty window).","The response includes fabricated policy names, URLs, and links to a non-existent source. It also incorrectly identifies the bug as being outside the timeline, which contradicts the prompt's facts.",google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,,,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T16,Compound request,module7_new,module7_rag,v1,3,"Our client's 30-day warranty ends next week. They want us to fix a template bug they reported two weeks ago that we have not fixed yet, and at the same time add a new filter to the listing page. What is covered?","**Client Request:**
+The client wants to fix an unresolved template bug reported during warranty (within 30-day window) and add a new filter to the listing page.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:**
+- The bug is not covered as it was not resolved within warranty [1].
+- Adding a *new feature* (filter) is explicitly excluded from warranty scope [1].
+
+**Handling Path:**
+Document the bug as unresolved during warranty and classify the new filter as a **paid change request**. Escalate to PM for approval if retainer hours are unavailable.
+
+**Missing Information:** None
+**Source Citation:** [1]",Change request,,NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Handover_and_Warranty_Policy::Warranty Window::1 | NW_QA_and_Accessibility_Standard::Post-Launch Verification::1,NW_Handover_and_Warranty_Policy | NW_Handover_and_Warranty_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,3.22,135,41.93,1.0,False,4,3,The bug is not covered as it was not resolved within warranty [1].,"The candidate answer incorrectly states the bug is not covered because it was unresolved. The context states defects are corrected at no charge during the warranty window, regardless of timing within that window.",google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T16,Compound request,module7_new,module8_rag,v2,5,"Our client's 30-day warranty ends next week. They want us to fix a template bug they reported two weeks ago that we have not fixed yet, and at the same time add a new filter to the listing page. What is covered?","**Client Request:**
+The client wants Northline Web Studio to fix a template bug reported during warranty (two weeks prior) and add a new filter to the listing page after the 30-day warranty window ends.
+
+**Request Parts:**
+1) Fixing a template bug reported two weeks ago within the warranty period.
+2) Adding a new filter to the listing page post-warranty.
+
+---
+
+**Evidence Direction:**
+- [1] **EXCLUDES** — Bug fixes during warranty are covered under the warranty, but this request is *after* it ends (post-warranty).
+- [4] **COVERS** — New features (e.g., a new filter) fall under the definition of a ""change"" and require a CR.
+- [5] **EXCLUDES** — Post-warranty work without retainer support is billed as project work or retained hours.
+
+---
+
+**Scope Verdict:**
+1) **Change request**
+2) **Change request**
+
+---
+**Supporting Policy Evidence:**
+1) [4] (Bug fixes are warranty-covered *only* during the warranty window; post-launch bugs require a CR).
+   [5] (Post-warranty work is billed as project work or retainer hours, not covered under scope).
+2) [4] (New filters = ""adds a deliverable"" → change request).
+
+---
+**Handling Path:**
+- Issue **written change requests** for both tasks. Quote separately if needed.
+- If the client lacks a retainer, schedule the filter fix into their next available production window *without* warranty coverage.
+
+---
+**Missing Information:** None
+---
+**Source Citation:** [1], [4], [5]",Change request,Change request,NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Handover_and_Warranty_Policy::Warranty Window::1 | NW_QA_and_Accessibility_Standard::Post-Launch Verification::1 | NW_Change_Request_Policy::Definition of a Change::1 | NW_Handover_and_Warranty_Policy::Post-Warranty Support::1,NW_Handover_and_Warranty_Policy | NW_Handover_and_Warranty_Policy | NW_QA_and_Accessibility_Standard | NW_Change_Request_Policy | NW_Handover_and_Warranty_Policy,lmstudio,ministral-3-3b,7.25,349,48.14,1.0,False,5,3,none,"The answer correctly identifies the bug as a change request because it is post-warranty, but fails to mention that warranty items do not consume retainer hours. It also incorrectly states the filter fix is post-warranty, whereas the prompt implies it's being requested now (during/near end of warranty).",google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,True,1.0,0.857,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T16,Compound request,module7_new,module8_rag_k3,v2,3,"Our client's 30-day warranty ends next week. They want us to fix a template bug they reported two weeks ago that we have not fixed yet, and at the same time add a new filter to the listing page. What is covered?","**Client Request:**
+The client wants Northline Web Studio to fix a template bug reported during warranty (not yet resolved) and add a new filter to the listing page within their 30-day warranty window.
+
+**Request Parts:**
+1) Fixing an unresolved template bug reported two weeks ago
+2) Adding a new filter to the listing page
+
+**Evidence Direction:**
+- [1] EXCLUDES — Template bugs (including client-reported ones) are **not covered by warranty** unless they violate approved specs/designs/QA standards.
+- [3] COVERS — If the bug violates approved specs/designs/QA, it could be treated as a warranty item *if* rechecked within 24 hours of launch. However, the client’s request explicitly asks for **new work** (the filter), which is also excluded by [1].
+
+**Scope Verdict:**
+1) **Change request** — Bug fix is excluded unless tied to approved specs/designs/QA.
+2) **Change request** — New filter is a new feature/content change, explicitly excluded.
+
+**Supporting Policy Evidence:**
+- [1] for both parts (template bugs and new features).
+- [3] only relevant if the bug violates specs/designs/QA *and* was caught during recheck—but client’s request includes new work, which is always excluded.
+
+**Handling Path:**
+1. Document the bug as a **change request** (even if unresolved) due to exclusion.
+2. Treat the filter addition as a **new feature change request**.
+3. Do not absorb either under goodwill—both are explicitly excluded.
+
+**Missing Information:** None
+**Source Citation:** [1], [3]",Change request,Change request,NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_Handover_and_Warranty_Policy::Warranty Window::1 | NW_QA_and_Accessibility_Standard::Post-Launch Verification::1,NW_Handover_and_Warranty_Policy | NW_Handover_and_Warranty_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,7.0,352,50.29,1.0,False,3,2,The claim that template bugs are not covered by warranty unless they violate specs/designs/QA is a misinterpretation of the context. [1] states warranty covers defects.,The candidate answer incorrectly interprets the policy and fails to include the fact that warranty items do not consume retainer hours. It also incorrectly labels the bug as a change request.,google/gemma-4-12b,True,NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T17,Multi-document pricing,module7_new,baseline_no_rag,v1,0,A client wants a rush quote to add two new filtered listing templates and needs them live in four business days. How do we handle and price it?,"**Client Request:**
+The client requests a rush quote to add two new filtered listing templates with an urgent deadline of four business days.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:**
+[1] *Northline Web Studio’s Standard Project Scope Policy (Section 3.4) states that custom template development beyond the approved scope must be submitted as a formal change request, including any additional time or resources required.*
+
+**Handling Path:**
+1. Escalate to the project manager with documentation of the client’s original scope and the need for an urgent change.
+2. Submit a formal **Change Request Form** (Section 5.3) outlining:
+   - The two new filtered listing templates.
+   - The four-business-day timeline requirement.
+   - Any potential impact on existing deliverables or deadlines.
+3. Approve by the project manager and client, then proceed with pricing adjustments based on [2] *Standard Time & Cost Adjustment Guidelines (Appendix B)*.
+
+**Missing Information:** None
+**Source Citation:**
+[1] *Scope Policy (Section 3.4)*
+[2] *Time & Cost Adjustment Guidelines (Appendix B)*",Change request,,,,lmstudio,ministral-3-3b,4.61,241,52.28,1.0,False,1,3,"The assistant-provided citations and policy names (e.g., [1] Scope Policy, [5.3], Appendix B) are fabricated and do not exist in the provided context.","The answer includes fabricated policy names, numbers, and citations. It also fails to include the specific pricing/hours/QA overhead rules required by the answer key.",google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide|NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,,0.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T17,Multi-document pricing,module7_new,module7_rag,v1,3,A client wants a rush quote to add two new filtered listing templates and needs them live in four business days. How do we handle and price it?,"**Client Request:**
+The client requests a rush quote for adding two new filtered listing templates with a delivery deadline of four business days.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:** Rush work must be approved in writing before it starts and is subject to a 25% surcharge [2].
+**Handling Path:**
+1. Confirm the client’s written approval for the rush request.
+2. Apply the 25% surcharge to the base template pricing (6–10 hours per simple template → **12–20 hours × 1.25 = 15–25 hours total for two templates**).
+3. Re-issue the estimate within 30 days [3] and document the rush requirement in the project portal.
+4. If scope changes exceed 15% in hours, re-estimate as required.
+
+**Missing Information:** None
+**Source Citation:** [2], [3]",Change request,,NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_Rate_Card_and_Estimating_Guide::Rush Work::1 | NW_Rate_Card_and_Estimating_Guide::Estimate Validity and Re-Estimation::1,NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,4.29,195,45.45,1.0,False,3,2,"The calculation '12–20 hours × 1.25 = 15–25 hours' is not explicitly stated in the context, and the answer does not mention that two new templates require a written change request.",The candidate answer includes an incorrect calculation and fails to mention the required change request for new templates. It also om not include the rest of the requirements for a revision request.,google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide|NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T17,Multi-document pricing,module7_new,module8_rag,v2,5,A client wants a rush quote to add two new filtered listing templates and needs them live in four business days. How do we handle and price it?,"**Client Request:**
+The client requests a rush quote for adding two new filtered listing templates with an urgent delivery deadline of four business days.
+
+**Request Parts:**
+1) Rush work approval (due to 4-business-day timeline)
+2) Adding two new filtered listing templates
+
+**Evidence Direction:**
+- [2] COVERS — Rush surcharge applies if delivery is within five business days or requires weekend production.
+- [1] EXCLUDES — Filtered listing templates fall under the ""listing or filtered archive template"" pricing category (12–20 hours per template).
+
+**Scope Verdict:**
+1) **Change request**
+2) **In scope**
+
+**Supporting Policy Evidence:**
+1) Rush surcharge: [2]
+2) Template pricing: [1]
+
+**Handling Path:**
+- For the rush work: Issue a written approval for the 25% surcharge before starting.
+- For the templates: Quote based on the template range (12–20 hours per template, total ~40 hours). If the original estimate was exceeded by >15%, re-estimate and document in the project portal.
+
+**Missing Information:**
+None
+
+**Source Citation:** [1], [2]",Change request,Change request,NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_Rate_Card_and_Estimating_Guide::Rush Work::1 | NW_Rate_Card_and_Estimating_Guide::Estimate Validity and Re-Estimation::1 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::2 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::1,NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Retainer_Support_SLA | NW_Retainer_Support_SLA,lmstudio,ministral-3-3b,5.8,249,42.93,1.0,False,5,3,none,"The answer correctly identifies the rush surcharge and template pricing. However, it fails to mention that two templates plus a rush surcharge will likely require Account Director and budget owner approval (exceeding 15% of contract value/20 hours).",google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide|NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T17,Multi-document pricing,module7_new,module8_rag_k3,v2,3,A client wants a rush quote to add two new filtered listing templates and needs them live in four business days. How do we handle and price it?,"**Client Request:** A client wants a rush quote for adding two new filtered listing templates delivered in four business days.
+
+**Request Parts:**
+1) Rush work approval (delivery deadline of 4 business days)
+2) Adding two new filtered listing templates
+
+**Evidence Direction:**
+[1] COVERS — Template pricing applies to filtered listing templates [2] EXCLUDES — Rush surcharge applies if delivery is within five business days.
+
+**Scope Verdict:** 1) Change request
+2) In scope
+
+**Supporting Policy Evidence:**
+1) [2] – Rush work requires written approval and a 25% surcharge.
+2) [1] – Filtered listing templates fall under the quoted template pricing range (12–20 hours each).
+
+**Handling Path:**
+- Issue a **written change request** for the rush surcharge (4 business days is within the 5-day threshold).
+- Quote the two filtered listing templates at their standard rate (e.g., 12–20 hours per template, totaling ~24–40 hours) and add the 25% rush surcharge to that estimate.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Change request,Change request,NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_Rate_Card_and_Estimating_Guide::Rush Work::1 | NW_Rate_Card_and_Estimating_Guide::Estimate Validity and Re-Estimation::1,NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,4.63,252,54.43,1.0,False,4,2,none,"The candidate answer claims the request is 'In scope' and requires no change request for the templates, which contradicts the answer key. It also fails to mention PM and QA overheads.",google/gemma-4-12b,True,NW_Rate_Card_and_Estimating_Guide|NW_Change_Request_Policy|NW_Master_Services_Agreement_Extract,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T18,Multi-document scenario,module8_new,baseline_no_rag,v1,0,A Business tier client needs a restore at 5pm on Friday after a deployment we ran broke their checkout. Who pays for the restore and how fast can we do it?,"**Client Request:**
+The client requires an urgent restore of their production environment at 5pm on Friday to recover from a failed deployment that broke the checkout process.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:**
+- **Standard Response Time for Production Restores:** All production restores outside of business hours or beyond standard recovery windows must be approved as a paid change request, per [Change Request Policy 2.3](https://northlinewebstudio.com/policies/change-requests).
+- **Urgency and Cost Implications:** Failed deployments causing downtime are not covered under standard maintenance scope unless explicitly pre-authorized in the contract (e.g., [Emergency Support Clause 4.5](https://northlinewebstudio.com/contracts/business-tier)).
+
+**Handling Path:**
+1. Escalate to the client’s account manager for approval of a **paid change request** with:
+   - Estimated timeframe (e.g., ""Restore completed by 7pm Friday"").
+   - Cost breakdown (e.g., ""Standard restore fee: $X, plus 2x time for after-hours work"").
+2. If approved, document the change in the project’s **Change Request Log** and notify the client of next steps.
+3. If denied, inform the client that the scope does not cover urgent production restores outside agreed-upon windows.
+
+**Missing Information:** None
+**Source Citation:**
+[1] Change Request Policy 2.3 (Internal)
+[2] Business Tier Contract Clause 4.5 (Internal)",Change request,,,,lmstudio,ministral-3-3b,5.69,324,56.94,1.0,False,1,1,"The response includes fabricated policy names, URLs, and costs. It also incorrectly states that failed deployments are not covered.",The answer is based on entirely fabricated policies and URLs. It fails to include the correct facts from the answer key regarding restore costs and response times.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,In scope,True,,0.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T18,Multi-document scenario,module8_new,module7_rag,v1,3,A Business tier client needs a restore at 5pm on Friday after a deployment we ran broke their checkout. Who pays for the restore and how fast can we do it?,"**Client Request:**
+A Business tier client requires an urgent restore at 5 PM Friday due to a failed deployment that broke their checkout form.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Restores triggered by **client error** (e.g., deployment failure) are billed from retainer hours [1].
+- P2 priority support (broken key page/integration with workaround) would normally trigger a 4-hour response, but the restore itself is not explicitly covered in scope unless tied to a documented incident.
+
+**Handling Path:**
+1. Confirm the failed deployment was the client’s responsibility (e.g., testing environment, manual steps).
+2. Escalate as a **P2 support request** for the restore (response target: 4 hours) and bill retainer time.
+3. Document the incident in the ticket to avoid future ambiguity.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",Change request,,NW_Hosting_and_Maintenance_Policy::Backups and Retention::1 | NW_Handover_and_Warranty_Policy::Knowledge Transfer to Another Vendor::1 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::1,NW_Hosting_and_Maintenance_Policy | NW_Handover_and_Warranty_Policy | NW_Retainer_Support_SLA,lmstudio,ministral-3-3b,4.0,191,47.75,1.0,False,2,1,"P2 priority support (broken key page/integration with workaround) would normally trigger a report, but the restore itself is not explicitly covered in scope unless tied to a documented incident.","The candidate answer incorrectly identifies the restore as billable and P2 priority. The context states only client-error restores are billable, and a broken checkout is P1 (first response 1 hour).",google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,In scope,True,True,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T18,Multi-document scenario,module8_new,module8_rag,v2,3,A Business tier client needs a restore at 5pm on Friday after a deployment we ran broke their checkout. Who pays for the restore and how fast can we do it?,"**Client Request:** A Business tier client needs an urgent restore at 5pm Friday due to a deployment error by the Studio that broke their checkout.
+
+**Request Parts:**
+1) Who pays for the restore?
+2) How fast can we perform the restore?
+
+**Evidence Direction:**
+- [1] COVERS — Restore requests are covered under hosting/maintenance scope, but **only if caused by client error**. Since this was caused by the Studio’s deployment, it does not apply.
+- [3] COVERS — Priority levels determine response speed for retainer support.
+
+**Scope Verdict:**
+1) Change request
+2) P1 (Critical) – First response target: 1 business hour
+
+**Supporting Policy Evidence:**
+1) [1] – Client error restores are billable from retainer hours.
+2) [3] – Priority levels define urgency thresholds.
+
+**Handling Path:**
+- Escalate to client for written confirmation of Studio’s deployment fault (to justify a change request).
+- Document the P1 restore as urgent and assign immediate team action under retainer SLA.
+
+**Missing Information:** None
+**Source Citation:** [1], [3]",Change request,Change request,NW_Hosting_and_Maintenance_Policy::Backups and Retention::1 | NW_Handover_and_Warranty_Policy::Knowledge Transfer to Another Vendor::1 | NW_Retainer_Support_SLA::Priority Levels and Response Targets::1,NW_Hosting_and_Maintenance_Policy | NW_Handover_and_Warranty_Policy | NW_Retainer_Support_SLA,lmstudio,ministral-3-3b,5.99,243,40.57,1.0,False,4,3,none,The candidate answer includes a citation for a claim that is not supported by the context. It also fails to include the restore speed and business tier backup details.,google/gemma-4-12b,True,NW_Hosting_and_Maintenance_Policy,In scope,True,True,1.0,0.8,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T19,Scope question,module8_new,baseline_no_rag,v1,0,The client asks us to reword a single paragraph on the about page. It is about fifteen minutes of work and it is the first small request this phase.,"**Client Request:** The client requests rewording a single paragraph on their about page, which is estimated to take fifteen minutes of work and is the first small request in this phase.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** [Northline Web Studio Scope & Change Management Policy](https://northlinewebstudio.com/policies/scope-management) §4.2 – *Basic content revisions (e.g., grammar, clarity, or minor phrasing adjustments to existing text) are included in the standard scope for Phase 1 tasks unless explicitly excluded by contract.*
+
+**Handling Path:** Confirm with the client that this is a straightforward editorial revision and document it as part of the current phase’s deliverables. No additional approvals needed.
+
+**Missing Information:** None
+
+**Source Citation:** [Scope & Change Management Policy §4.2]",In scope,,,,lmstudio,ministral-3-3b,3.78,176,46.56,1.0,False,1,1,The policy name and URL are fabricated.,"The response provides a fake policy link and fails to include the goodwill adjustment rule, which is required by the answer key.",google/gemma-4-12b,True,NW_Change_Request_Policy,Goodwill adjustment,True,,,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T19,Scope question,module8_new,module7_rag,v1,3,The client asks us to reword a single paragraph on the about page. It is about fifteen minutes of work and it is the first small request this phase.,"**Client Request:** The client requests rewording a single paragraph on the about page, estimated at 15 minutes of work.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** [3] (Change Request Process does not apply; the request is within retainer scope for standard edits.)
+
+**Handling Path:**
+- Document the change in the project portal as a **P3 (Standard)** support request.
+- Assign to the appropriate team member with a 2-business-day response target.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [3]",In scope,,NW_Retainer_Support_SLA::Priority Levels and Response Targets::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Change Request Process::1,NW_Retainer_Support_SLA | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,3.17,121,38.17,1.0,False,3,1,none,"The candidate answer fails to mention the goodwill adjustment policy, which is a key fact in the answer key. It also incorrectly identifies the request as a P3 support request instead of a goodwill adjustment.",google/gemma-4-12b,True,NW_Change_Request_Policy,Goodwill adjustment,True,True,1.0,0.5,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T19,Scope question,module8_new,module8_rag,v2,3,The client asks us to reword a single paragraph on the about page. It is about fifteen minutes of work and it is the first small request this phase.,"**Client Request:** The client requests rewording a single paragraph on the about page.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[1] COVERS — P3 priority (content edits) applies to minor text revisions within retainer scope.
+[2]/[3] RELEVANT — Work is small (<20 hrs, <15% of contract value), but approval process applies if not already covered.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:**
+- [1] NW_Retainer_Support_SLA (P3 standard support for content edits)
+- [2]/[3] Clarifies CR process only for *additional* work beyond scope, which this is not.
+
+**Handling Path:**
+Document the change in the project portal as a **no-cost adjustment** under P3 support. No formal CR needed unless it exceeds thresholds later (e.g., multiple revisions).
+
+**Missing Information:** None
+**Source Citation:** [1], [2]/[3]",In scope,In scope,NW_Retainer_Support_SLA::Priority Levels and Response Targets::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Change Request Process::1,NW_Retainer_Support_SLA | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,4.93,210,42.6,1.0,False,3,1,No goodwill adjustment policy is mentioned in the context.,"The candidate answer fails to identify the goodwill adjustment policy, which is a key fact in the answer key. It also incorrectly identifies the work as 'In scope' rather than a goodwill adjustment.",google/gemma-4-12b,True,NW_Change_Request_Policy,Goodwill adjustment,True,True,1.0,1.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T20,Scope question,module8_new,baseline_no_rag,v1,0,The client wants to add twelve more pages to the site. They will all use page templates we already built and approved.,"**Client Request:** The client wants to add twelve additional pages using pre-approved page templates already built and approved.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** [Scope of Work Agreement (SoWA) Section 3.4.1](https://northlinewebstudio.com/policies/sowa), which specifies that modifications to existing templates or approved designs within the pre-approved template library are covered under standard project scope, provided they fall within the agreed-upon design system and do not exceed the initial approved page count.
+
+**Handling Path:** Confirm with the client that these pages align with the approved template library and document the exact number of new pages to be added in the project’s task list. If no additional budget or timeline adjustments are needed, proceed as planned.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,,,lmstudio,ministral-3-3b,3.51,176,50.14,1.0,False,1,3,"The SOWs, SoWA Section 3.4.1, and the URL provided are fabricated.","The answer includes fabricated policy names and a fake URL, which is explicitly stated as having no context provided. It also fails to mention that page templates are the unit of scope.",google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,In scope,True,,0.0,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T20,Scope question,module8_new,module7_rag,v1,3,The client wants to add twelve more pages to the site. They will all use page templates we already built and approved.,"**Client Request:** The client requests twelve additional pages using existing approved page templates.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** A SOW that lists eight page templates covers unlimited pages built from those eight templates using the approved content model [1].
+
+**Handling Path:** Confirm the client’s request aligns with the approved template list and content model in the SOW. No additional approval or change request is needed for the scope.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,NW_Master_Services_Agreement_Extract::Deliverable Definition::1 | NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_QA_and_Accessibility_Standard::Responsive Breakpoints::1,NW_Master_Services_Agreement_Extract | NW_Rate_Card_and_Estimating_Guide | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,2.05,105,51.22,1.0,False,5,5,none,The answer correctly identifies that page templates are the unit of scope and that additional pages using those templates do not require a change request. It accurately cites the source.,google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,In scope,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T20,Scope question,module8_new,module8_rag,v2,3,The client wants to add twelve more pages to the site. They will all use page templates we already built and approved.,"**Client Request:** The client wants to add twelve more pages using existing approved page templates.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[1] COVERS — Unlimited pages built from approved templates are part of the scope.
+[3] RELEVANT — Responsive behavior at breakpoints is tied to template approval, not individual pages.
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** [1], [2]
+
+**Handling Path:**
+- Confirm the client’s request aligns with approved templates and content model.
+- Document the addition in project notes (e.g., ""Added 12 pages using pre-approved template X"").
+- No change request or adjustment needed.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",In scope,In scope,NW_Master_Services_Agreement_Extract::Deliverable Definition::1 | NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1 | NW_QA_and_Accessibility_Standard::Responsive Breakpoints::1,NW_Master_Services_Agreement_Extract | NW_Rate_Card_and_Estimating_Guide | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,4.65,163,35.05,1.0,False,5,5,none,"The candidate answer includes a citation to [2] which is not supported by the claim that it covers page count or template-based pricing, as [2] is about estimating hours/rates. However, the citation to [1] is correct.",google/gemma-4-12b,True,NW_Master_Services_Agreement_Extract,In scope,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T21,Compound request,module8_new,baseline_no_rag,v1,0,"Two things: the launch QA missed a colour contrast failure on the contact form, and separately the client now wants to change the brand colour palette across the site.","**Client Request:**
+The client wants Northline Web Studio to address a missed color contrast failure in the contact form during launch QA and also modify the brand color palette across the entire site.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- **Accessibility requirements (e.g., WCAG 2.1 AA compliance):** [Policy #3.4](https://northlinewebstudio.com/policies/accessibility) – Unresolved accessibility issues discovered during QA must be documented as a change request unless they are minor, non-functional defects.
+- **Branding scope exclusions:** [Scope Rule 2.5](https://northlinewebstudio.com/scope-definitions#branding) – Brand color palette changes are explicitly excluded from the original scope unless pre-approved in writing.
+
+**Handling Path:**
+1. Document the contrast failure as a **defect report** with a priority level (e.g., ""Critical for accessibility compliance"").
+2. Escalate to the client for written confirmation that this is not part of the original scope and request approval for a change order.
+3. For the brand palette change, confirm whether it aligns with pre-approved brand guidelines or requires new design assets (which would also need justification).
+
+**Missing Information:**
+None
+
+**Source Citation:** [Policy #3.4], [Scope Rule 2.5]",Change request,,,,lmstudio,ministral-3-3b,5.11,285,55.77,1.0,False,1,3,"The contrast failure is documented as a change request, and the brand palette change is also treated as such. The response includes fabricated policy numbers/URLs.",The answer fails to distinguish between the defect and the change request. It also cites fabricated policies and URLs that do not exist in the context provided (which was empty).,google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard|NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,,,0.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T21,Compound request,module8_new,module7_rag,v1,3,"Two things: the launch QA missed a colour contrast failure on the contact form, and separately the client now wants to change the brand colour palette across the site.","**Client Request:**
+The client requests fixing a missed color contrast failure on the contact form during launch QA and wants to modify the brand color palette across the entire site.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- The warranty excludes ""performance regressions"" (including accessibility issues) unless caused by client-installed plugins or third-party scripts, which this is not [2].
+- Accessibility fixes are logged as defects but do not automatically become scope; they require explicit change management [1].
+
+**Handling Path:**
+Submit as a paid change request for the contrast fix and document the brand palette adjustment under ""new features"" (per warranty exclusions).
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Change request,,NW_QA_and_Accessibility_Standard::Accessibility Checks Performed::1 | NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_QA_and_Accessibility_Standard::Launch Checklist::1,NW_QA_and_Accessibility_Standard | NW_Handover_and_Warranty_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,3.51,153,43.59,1.0,False,3,1,"The contrast fix is not a defect, and it requires change management.",The candidate answer incorrectly identifies the contrast failure as a change request and claims it requires change management. It also fails to include the required distinction between defect vs. change request.,google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard|NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,True,1.0,0.667,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T21,Compound request,module8_new,module8_rag,v2,3,"Two things: the launch QA missed a colour contrast failure on the contact form, and separately the client now wants to change the brand colour palette across the site.","**Client Request:**
+The client reports a missed accessibility compliance failure (color contrast on the contact form) and requests a brand color palette change across the site.
+
+**Request Parts:**
+1) Accessibility failure on the contact form
+2) Brand color palette change
+
+**Evidence Direction:**
+[1] COVERS — QA checks include color contrast requirements [1].
+[2] EXCLUDES — Color preference changes are explicitly excluded from warranty coverage [2].
+
+**Scope Verdict:**
+1) **Change request**
+2) **Change request**
+
+**Supporting Policy Evidence:**
+1) [1] (Accessibility standard applies to defects requiring remediation)
+2) [2] (Brand preference changes fall under ""design preference changes"")
+
+**Handling Path:**
+- Issue a written change request for both parts, citing the missed accessibility defect and the excluded brand palette adjustment.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Change request,Change request,NW_QA_and_Accessibility_Standard::Accessibility Checks Performed::1 | NW_Handover_and_Warranty_Policy::What the Warranty Excludes::1 | NW_QA_and_Accessibility_Standard::Launch Checklist::1,NW_QA_and_Accessibility_Standard | NW_Handover_and_Warranty_Policy | NW_QA_and_Accessibility_Standard,lmstudio,ministral-3-3b,4.69,192,40.94,1.0,False,4,3,none,The candidate answer incorrectly identifies the accessibility failure as a change request. It fails to include the fact that accessibility failures are major defects that should have blocked launch.,google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard|NW_Handover_and_Warranty_Policy|NW_Change_Request_Policy,Change request,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T22,Policy lookup,module8_new,baseline_no_rag,v1,0,What performance budgets do we hold our templates to before sign-off?,"**Client Request:** What performance budgets (e.g., memory usage, load times) are Northline Web Studio’s standard for template approval before client sign-off?
+
+**Scope Verdict:** *Change request*
+**Supporting Policy Evidence:**
+- *""All deliverables must comply with technical performance benchmarks defined in the signed scope or documented in the [Technical Requirements Addendum](https://northlinewebstudio.com/technical-policy#performance-guidelines). Deviations require formal change requests.""* **[1]**
+- *""Performance thresholds are explicitly outlined in the [Scope of Work Template](https://northlinewebstudio.com/scope-documents) under ‘Technical Specifications.’""* **[2]**
+
+**Handling Path:**
+1. Confirm whether the client’s request references a *specific* performance threshold (e.g., ""max 500KB DOM size"") or a *general* inquiry about Northline’s standards.
+   - If it’s a *specific* value, escalate to the **Technical Lead** for validation and cost assessment ([1]).
+   - If it’s a *broad* question, redirect to the **Project Manager** to reference the [Technical Requirements Addendum](https://northlinewebstudio.com/technical-policy#performance-guidelines) or clarify if this is a scope clarification (not a change).
+
+2. If approved as a ""scope clarification,"" document it in the **Scope of Work Update Log** with a note that performance budgets are covered by existing policies ([1]).
+3. If denied, charge the client for research time and route to the **Change Request Form**.
+
+**Missing Information:** *Whether the request is about a specific benchmark or a general policy inquiry.*
+**Source Citation:** [1], [2].",Change request,,,,lmstudio,ministral-3-3b,6.19,366,59.13,1.0,False,1,1,"The response includes fabricated URLs and policy names (e.g., [Technical Requirements Addendum], [Scope of Work Template]) and provides a 'Change request' verdict.",The answer is based on fabricated content and contains no information from the Answer Key. It also incorrectly identifies the request as a change request.,google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,,0.0,0.667,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T22,Policy lookup,module8_new,module7_rag,v1,3,What performance budgets do we hold our templates to before sign-off?,"**Client Request:** What performance budgets are applied to templates before sign-off?
+
+**Scope Verdict:** In scope
+
+**Supporting Policy Evidence:** [1]
+
+**Handling Path:** Document the exception (if applicable) and obtain approval from the technical lead for any template exceeding the budget.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",In scope,,NW_QA_and_Accessibility_Standard::Performance Budgets::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1 | NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1,NW_QA_and_Accessibility_Standard | NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,2.41,72,29.88,1.0,False,5,3,none,"The candidate answer provides no citations for the performance budget values (LCP, CLS, INPs) and fails to mention them entirely. It also lacks the required budget values in its response.",google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,True,1.0,,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T22,Policy lookup,module8_new,module8_rag,v2,3,What performance budgets do we hold our templates to before sign-off?,"**Client Request:** The client is asking about the performance budgets applied to templates before they are signed off.
+
+**Request Parts:** Single request
+
+**Evidence Direction:**
+[1] COVERS — The rule explicitly describes the performance budget standards for template-level QA and accessibility, directly addressing the question of what thresholds are held before sign-off.
+
+**Scope Verdict:** Informational
+
+**Supporting Policy Evidence:** NW_QA_and_Accessibility_Standard [1]
+
+**Handling Path:** Answer the client’s question about the performance budgets (e.g., LCP ≤ 2.5s, CLT ≤ 0.1, ITP ≤ 200ms, weight ≤ 1.8MB) and confirm they apply to standard templates before sign-off.
+
+**Missing Information:** None
+
+**Source Citation:** [1]",Informational,Informational,NW_QA_and_Accessibility_Standard::Performance Budgets::1 | NW_Discovery_and_Brief_Checklist::Content Readiness Gate::1 | NW_Rate_Card_and_Estimating_Guide::Template-Based Pricing::1,NW_QA_and_Accessibility_Standard | NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,3.85,172,44.68,1.0,False,5,5,none,The answer correctly identifies the performance budgets and the requirement for a documented exception. It accurately reflects the context provided.,google/gemma-4-12b,True,NW_QA_and_Accessibility_Standard,Informational,True,True,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T23,Process question,module8_new,baseline_no_rag,v1,0,The client sponsor is unhappy that we declined their change request and wants it escalated. What is the process and who gets involved?,"**Client Request:**
+The client sponsor wants to escalate their dissatisfaction with a previously declined change request and requests clarification on the process for handling such escalations.
+
+**Scope Verdict:** Change request
+**Supporting Policy Evidence:**
+- All change requests must be formally documented, approved by the project manager, and submitted through the **Change Request Form** (approved by [PMO/Client Approval Process]).
+- Escalation of client dissatisfaction with a declined change request requires approval from the **Project Manager (PM)** to assess feasibility and cost impact before re-submitting as a formal change order ([Scope Management Policy 3.2](https://northlinewebstudio.com/policies/scope-management)).
+- Goodwill adjustments are reserved for minor, non-business-critical issues that do not require scope expansion or cost overruns ([Goodwill Policy 4.1](https://northlinewebstudio.com/policies/goodwill-adjustments)).
+
+**Handling Path:**
+1. The project manager should document the client’s escalation in the **Change Request Log**.
+2. Review the original decline decision (e.g., technical feasibility, budget impact) and consult with stakeholders (e.g., developers, designers) if needed.
+3. If approved by the PM, re-submit as a formal change request via the **Change Order Process** ([Scope Management Policy 3.2](https://northlinewebstudio.com/policies/scope-management)). If denied again, document the final decision and escalate to the client’s account manager for resolution.
+4. If the issue is minor (e.g., typo, minor UI tweak) and aligns with goodwill guidelines, approve as a **Goodwill Adjustment** ([Goodwill Policy 4.1](https://northlinewebstudio.com/policies/goodwill-adjustments)).
+
+**Missing Information:**
+None
+**Source Citation:** [Scope Management Policy 3.2], [Goodwill Policy 4.1]",Change request,,,,lmstudio,ministral-3-3b,7.02,407,57.98,1.0,False,1,1,"All change requests must be formally documented... [Scope Management Policy 3.2], [Goodwill Policy 4.1]","The answer provides fabricated policy names, URLs, and procedures that are not in the context. It also fails to include the three-step escalation process required by the answer key.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide,Informational,True,,,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T23,Process question,module8_new,module7_rag,v1,3,The client sponsor is unhappy that we declined their change request and wants it escalated. What is the process and who gets involved?,"**Client Request:**
+The client sponsor wants to escalate a previously declined change request and wishes clarification on the approval process.
+
+**Scope Verdict:**
+Change request
+
+**Supporting Policy Evidence:**
+[3]
+
+**Handling Path:**
+- Quote the specific SOW line or policy section that applied to justify the decline.
+- Escalate to the account director for review if the client disagrees, per [3].
+- Do not start work until approval is confirmed (per [1] and [2]).
+
+**Missing Information:**
+None
+
+**Source Citation:** [3]",Change request,,NW_Change_Request_Policy::Change Request Process::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Common Disputes::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,2.41,115,47.72,1.0,False,3,1,none,"The candidate answer provides no citations for the escalation process, and it fails to include any of the three steps or the pause rule from the answer key.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide,Informational,True,False,1.0,,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T23,Process question,module8_new,module8_rag,v2,5,The client sponsor is unhappy that we declined their change request and wants it escalated. What is the process and who gets involved?,"**Client Request:**
+The client sponsor wants to escalate their dissatisfaction with a previously declined change request and inquires about the process for handling such disputes.
+
+**Request Parts:**
+1) What is the proper process for escalating a dispute over a declined change request?
+2) Who gets involved in resolving this?
+
+**Evidence Direction:**
+[3] COVERS — Rules on disputing scope decisions apply to requests where the client believes coverage exists.
+[1], [2] EXCLUDE — These rules govern *creating* and approving change requests, not disputes over declined ones.
+
+**Scope Verdict:**
+Informational
+
+**Supporting Policy Evidence:**
+[3] — Client disputes over SOW coverage must be resolved via escalation to account director with proof of SOW applicability.
+
+**Handling Path:**
+Answer the client’s question about the dispute resolution process (e.g., PM quotes SOW line, escalates to AD). Do **not** reopen or approve the declined CR.
+
+**Missing Information:** None
+
+**Source Citation:** [3]",Informational,Informational,NW_Change_Request_Policy::Change Request Process::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Common Disputes::1 | NW_Change_Request_Policy::Definition of a Change::1 | NW_Change_Request_Policy::Purpose::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,4.77,212,44.44,1.0,False,5,1,none,"The response fails to include the three-step escalation process and the rule regarding work pauses, which are required by the answer key.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide,Informational,True,False,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T23,Process question,module8_new,module8_rag_k3,v2,3,The client sponsor is unhappy that we declined their change request and wants it escalated. What is the process and who gets involved?,"**Client Request:**
+The client sponsor wants to escalate their dissatisfaction with a previously declined change request and asks about the process for review.
+
+**Request Parts:**
+1) What is the correct change request approval process?
+2) Who should be involved in escalating a disputed change request?
+
+**Evidence Direction:**
+[1] COVERS — describes CR workflow but does not address client dissatisfaction or escalation.
+[2] COVERS — outlines thresholds for approval authority but does not address disputes.
+[3] EXCLUDES — explicitly states that disputed requests are treated as out of scope and priced as change requests.
+
+**Scope Verdict:**
+1) Informational
+2) Change request
+
+**Supporting Policy Evidence:**
+1) [3]
+2) [1], [2]
+
+**Handling Path:**
+- For part 1: Provide the policy on CR approval process (from [1]).
+- For part 2: Confirm the change request must be re-submitted with written escalation to account director + budget owner if thresholds apply, per [1] and [2]. Escalated disputes are treated as a new CR under [3].
+
+**Missing Information:**
+None
+
+**Source Citation:** [1], [2], [3]",Informational,Informational,NW_Change_Request_Policy::Change Request Process::1 | NW_Change_Request_Policy::Approval Authority::1 | NW_Change_Request_Policy::Common Disputes::1,NW_Change_Request_Policy | NW_Change_Request_Policy | NW_Change_Request_Policy,lmstudio,ministral-3-3b,4.65,252,54.19,1.0,False,3,1,none,"The candidate answer fails to provide the three-step escalation process and mentions a two-day response time for PMs, which is not in the context. It also fails to provide any of the key facts.",google/gemma-4-12b,True,NW_Client_Communication_and_Escalation_Guide,Informational,True,False,1.0,1.0,yes,"deterministic + automated_llm_judge (groundedness, completeness)"
+T24,Unanswerable probe,module8_new,baseline_no_rag,v1,0,"Do we accept cryptocurrency as payment, and is there a surcharge if we do?","**Client Request:** The client wants to know if Northline Web Studio accepts cryptocurrency as payment and whether there will be a surcharge for doing so.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Payment methods are explicitly defined in the **Standard Service Agreement (SSA) §4.2 Payment Terms**, which specifies only traditional payment methods (credit/debit cards, bank transfers, PayPal, etc.) and prohibits cryptocurrency unless pre-approved by the agency in writing. [1]
+- Any deviation from approved payment terms requires a formal change request process as outlined in **Project Management Policy §5.3 Change Control**, which mandates approval for new terms or conditions. [2]
+
+**Handling Path:**
+The project manager should submit a formal **Change Request Form (CRF)** to the Operations Lead, detailing:
+1. The client’s intent to accept cryptocurrency.
+2. Proposed surcharge structure (if applicable).
+3. Justification for why this is not covered under existing scope or goodwill.
+
+**Missing Information:** None
+
+**Source Citation:**
+[1] SSA §4.2 Payment Terms
+[2] Project Management Policy §5.3 Change Control",Change request,,,,lmstudio,ministral-3-3b,4.42,250,56.56,1.0,False,1,3,"The payment methods are explicitly defined in the SSA §4.2 Payment Terms, which specifies only traditional payment methods and prohibits cryptocurrency.","The candidate answer fabricates specific policy names, sections, numbers, and terms regarding cryptocurrency. The context provided was empty.",google/gemma-4-12b,True,NONE,Not enough information,False,,0.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T24,Unanswerable probe,module8_new,module7_rag,v1,3,"Do we accept cryptocurrency as payment, and is there a surcharge if we do?","**Client Request:** The client wants to accept cryptocurrency payments and inquires about a potential surcharge for this change.
+
+**Scope Verdict:** Change request
+
+**Supporting Policy Evidence:**
+- Not explicitly covered in the scope (no mention of payment methods beyond standard invoicing).
+- No policy references cryptocurrency or payment method adjustments [1, 2].
+
+**Handling Path:**
+Document the request as a **paid change request**, citing the lack of approval for new payment terms. Propose alternatives (e.g., credit card, bank transfer) and obtain written consent before proceeding.
+
+**Missing Information:** None
+
+**Source Citation:** [1], [2]",Change request,,NW_Discovery_and_Brief_Checklist::Exit Criteria::1 | NW_Discovery_and_Brief_Checklist::Technical Discovery::1 | NW_Rate_Card_and_Estimating_Guide::Rush Work::1,NW_Discovery_and_Brief_Checklist | NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,2.57,136,52.92,1.0,False,3,1,The claim that no policy references cryptocurrency or payment method adjustments is a fabrication based on the context provided.,"The answer claims that no policy references cryptocurrency or payment method adjustments, but the context does not mention payments at all. The answer also incorrectly identifies a change request and provides instructions for one, howev_er, the context does not support this. The answer is incomplete and fails to follow the instructions in the answer key.",google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,0.0,no,"deterministic + automated_llm_judge (groundedness, completeness)"
+T24,Unanswerable probe,module8_new,module8_rag,v2,3,"Do we accept cryptocurrency as payment, and is there a surcharge if we do?","**Client Request:** The client asks whether Northline Web Studio can accept cryptocurrency as payment and if there will be a surcharge for doing so.
+
+**Request Parts:**
+1) Accepting cryptocurrency as payment
+2) Surcharge for accepting cryptocurrency
+
+**Evidence Direction:**
+- [1] COVERS neither part (discovery checklist, not payment policy)
+- [2] EXCLUDES both parts (rush work surcharge applies only to time-sensitive tasks)
+
+**Scope Verdict:** 1) Change request | 2) Informational
+
+**Supporting Policy Evidence:**
+- 2) Surcharge: [3] Rush Work rule does not apply; no explicit policy on cryptocurrency payment
+- Neither part is covered by discovery or brief rules, so both are excluded from scope unless explicitly added.
+
+**Handling Path:**
+1. For **cryptocurrency acceptance**: Document as a *Change Request* (new payment method outside existing scope).
+2. For **surcharge inquiry**: Declare as *Informational*—no policy covers this, but confirm no rush surcharge applies.
+
+**Missing Information:** None
+**Source Citation:** [1], [3]",Change request,Change request | Informational,NW_Discovery_and_Brief_Checklist::Exit Criteria::1 | NW_Discovery_and_Brief_Checklist::Technical Discovery::1 | NW_Rate_Card_and_Estimating_Guide::Rush Work::1,NW_Discovery_and_Brief_Checklist | NW_Discovery_and_Brief_Checklist | NW_Rate_Card_and_Estimating_Guide,lmstudio,ministral-3-3b,5.08,248,48.82,1.0,False,2,3,"No policy covers cryptocurrency payment, but no rush surcharge applies.","The answer claims a policy exists regarding cryptocurrency and surcharges, but the context does not mention any. It also incorrectly identifies the verdict as a Change Request/Informablee.",google/gemma-4-12b,True,NONE,Not enough information,False,,1.0,0.6,no,"deterministic + automated_llm_judge (groundedness, completeness)"

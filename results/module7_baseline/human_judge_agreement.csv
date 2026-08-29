@@ -1,0 +1,9 @@
+test_id,agreement,max_abs_delta,delta_citation_accuracy,delta_groundedness,delta_completeness
+T08,within_1,1.0,+1,exact,exact
+T13,not_comparable,,unscored,unscored,unscored
+T15,yes,0.0,exact,exact,exact
+T16,yes,0.0,exact,exact,exact
+T17,yes,0.0,exact,exact,exact
+T01,within_1,1.0,+1,exact,exact
+T02,yes,0.0,exact,exact,exact
+T03,within_1,1.0,+1,exact,exact
